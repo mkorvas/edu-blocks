@@ -42,13 +42,13 @@
                 :requires #{"bash_pipe" "bash_sort"}}}
    {:id 6 :label "Command output"
     :description "Use a command's output as a value."
-    :blocks #{"bash_subst" "bash_subst_str" "bash_word_list"}
+    :blocks #{"bash_subst_str"}
     :challenge {:task     "Print the output of seq 1 .. 3 (three lines) with a single echo."
                 :expected "1\n2\n3\n"
                 :requires #{"bash_subst_str"}}}
    {:id 7 :label "Loops"
     :description "Repeat steps for every word in a list."
-    :blocks #{"bash_for"}
+    :blocks #{"bash_for" "bash_subst" "bash_word_list"}
     :challenge {:task     "Using a loop, print the numbers 1 to 5, one per line."
                 :expected "1\n2\n3\n4\n5\n"
                 :requires #{"bash_for"}}}

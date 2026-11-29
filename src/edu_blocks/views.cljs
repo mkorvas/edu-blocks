@@ -50,7 +50,11 @@
     (let [ws (b/inject el ws-config)
           observer (js/ResizeObserver. (fn [_] (b/svgResize ws)))]
       (.observe observer el)
-      (.addChangeListener ws b-dyna/finalizeConnections)
+      ;; Defer finalization to after Blockly finishes the deletion; calling it
+      ;; synchronously on BLOCK_DELETE fires before the block is unplug'd,
+      ;; which causes a double removeTopBlock crash in the word-list teardown.
+      (.addChangeListener ws #(when (= (.-type %) (.-BLOCK_DELETE (.-Events b)))
+                                (js/setTimeout (fn [] (b-dyna/finalizeConnections %)) 0)))
       (.addChangeListener ws (on-ws-change ws))
       (rf/dispatch [::ev/ws-created ws observer])
       (fn []

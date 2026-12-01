@@ -35,6 +35,11 @@
    (:exec-output db)))
 
 (rf/reg-sub
+ ::levels
+ (fn [db _]
+   (:levels db)))
+
+(rf/reg-sub
  ::fs-tree
  (fn [db _]
    (:fs-tree db)))

@@ -62,14 +62,10 @@
         (.disconnect observer)
         (.dispose ws)))))
 
-(def ^:private level-choices
-  (mapv (fn [{:keys [id label]}]
-          {:id id :label (str "Level " id " — " label)})
-        levels/levels))
 
-(defn- challenge-feedback [{:keys [level status]}]
+(defn- challenge-feedback [{:keys [level status max-level]}]
   (case status
-    :passed         (if (< level levels/max-level)
+    :passed         (if (< level max-level)
                       (str "Solved! Level " (inc level) " unlocked.")
                       "Solved! You have finished all the levels.")
     :wrong-output   "Not the expected output yet — check the run panel."
@@ -80,7 +76,13 @@
   (let [level    @(rf/subscribe [::subs/level])
         unlocked @(rf/subscribe [::subs/unlocked])
         result   @(rf/subscribe [::subs/challenge-result])
-        {:keys [description challenge]} (levels/level level)]
+        ls       @(rf/subscribe [::subs/levels])
+        max-lvl  (levels/max-level-of ls)
+        choices  (into [] (comp (filter #(<= (:id %) unlocked))
+                                (map #(hash-map :id (:id %)
+                                                :label (str "Level " (:id %) " — " (:label %)))))
+                       ls)
+        {:keys [description challenge]} (levels/level ls level)]
     [:div {:style {:padding       "6px 8px"
                    :background    "#f7f7f7"
                    :border-bottom "1px solid #ddd"}}
@@ -89,7 +91,7 @@
       :gap "12px"
       :children
       [[single-dropdown
-        :choices   (filterv #(<= (:id %) unlocked) level-choices)
+        :choices   choices
         :model     level
         :width     "240px"
         :on-change #(rf/dispatch [::ev/set-level %])]
@@ -109,7 +111,7 @@
          [:span {:style {:color (if (= :passed (:status result))
                                   "#2a7d2a"
                                   "#b03030")}}
-          (challenge-feedback result)])]]]))
+          (challenge-feedback (assoc result :max-level max-lvl))])]]]))
 
 (defn blockly-pane []
   [:div {:style {:flex           "1 1 auto"

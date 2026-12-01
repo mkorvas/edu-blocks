@@ -1,4 +1,5 @@
-(ns edu-blocks.db)
+(ns edu-blocks.db
+  (:require [edu-blocks.levels :as levels]))
 
 ; A node of the virtual file tree is either
 ;   {:type :file :name "..." :content text-or-nil} or
@@ -26,16 +27,11 @@
                  :content "just scribbles\n"}]}]})
 
 (def default-db
-
-  {:lang :bash ; the output language, :bash or :js
-   :level 1 ; current level, gating which blocks the toolbox offers
-   :unlocked 1 ; highest level reached by passing challenges
-   :challenge-result nil ; {:level n :status :passed/:wrong-output/...}
-   :exec-output nil ; captured output of the last script run
-   :fs-tree sample-fs-tree ; virtual file tree shown in the files panel
-   :bky {
-        ; :ws -- Blockly Workspace object
-        ; :json -- serialized repr of the Workspace as keywordized cljs data, may be nil
-        ; :observer -- ResizeObserver for the workspace container
-        }
-  })
+  {:lang :bash
+   :level 1
+   :unlocked 1
+   :levels levels/levels
+   :challenge-result nil
+   :exec-output nil
+   :fs-tree sample-fs-tree
+   :bky {}})

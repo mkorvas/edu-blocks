@@ -67,13 +67,17 @@
 
 (def max-level (:id (last levels)))
 
-(defn level [id]
-  (some #(when (= id (:id %)) %) levels))
+(defn max-level-of [ls]
+  (:id (last ls)))
+
+(defn level
+  ([id]    (level levels id))
+  ([ls id] (some #(when (= id (:id %)) %) ls)))
 
 (defn unlocked-blocks
   "The set of block types available at level-id."
-  [level-id]
-  (into #{} (mapcat :blocks) (filter #(<= (:id %) level-id) levels)))
+  ([level-id]    (unlocked-blocks levels level-id))
+  ([ls level-id] (into #{} (mapcat :blocks) (filter #(<= (:id %) level-id) ls))))
 
 (def ^:private categories
   [{:name "Basics" :colour 180
@@ -190,17 +194,18 @@
 (defn toolbox-for
   "The category toolbox for level-id: only entries whose blocks (incl.
    nested ones) are all unlocked, with empty categories dropped."
-  [level-id]
-  (let [available (unlocked-blocks level-id)]
-    {:kind "categoryToolbox"
-     :contents
-     (into []
-           (keep (fn [category]
-                   (let [entries (filterv #(every? available (block-types %))
-                                          (:contents category))]
-                     (when (seq entries)
-                       (assoc category :kind "category" :contents entries)))))
-           categories)}))
+  ([level-id]    (toolbox-for levels level-id))
+  ([ls level-id]
+   (let [available (unlocked-blocks ls level-id)]
+     {:kind "categoryToolbox"
+      :contents
+      (into []
+            (keep (fn [category]
+                    (let [entries (filterv #(every? available (block-types %))
+                                           (:contents category))]
+                      (when (seq entries)
+                        (assoc category :kind "category" :contents entries)))))
+            categories)})))
 
 (def toolbox (toolbox-for max-level))
 

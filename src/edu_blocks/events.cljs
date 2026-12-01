@@ -9,32 +9,69 @@
     [edu-blocks.levels :as levels]
 ))
 
+(defn- json->level [m]
+  (-> m
+      (update :blocks set)
+      (update-in [:challenge :requires] set)))
+
 (rf/reg-event-fx
  ::initialize-db
  (fn [_ _]
-   ;; ?unlock=all in the URL opens every level (for demonstrations).
-   (let [unlock-all? (= "all" (.get (js/URLSearchParams. js/window.location.search)
-                                    "unlock"))]
-     {:db (cond-> db/default-db
-            unlock-all? (assoc :unlocked levels/max-level))})))
+   ;; ?unlock=all opens every level; ?levels=<url> loads a custom level set.
+   (let [params      (js/URLSearchParams. js/window.location.search)
+         unlock-all? (= "all" (.get params "unlock"))
+         levels-url  (.get params "levels")]
+     (cond-> {:db (cond-> db/default-db
+                    unlock-all? (assoc :unlocked levels/max-level))}
+       levels-url (assoc :fx [[::fetch-levels levels-url]])))))
+
+(rf/reg-fx
+ ::fetch-levels
+ (fn [url]
+   (-> (js/fetch url)
+       (.then #(.json %))
+       (.then #(rf/dispatch [::levels-loaded (js->clj % :keywordize-keys true)]))
+       (.catch #(rf/dispatch [::levels-fetch-failed (str %)])))))
+
+(rf/reg-event-fx
+ ::levels-loaded
+ (fn [{:keys [db]} [_ raw-levels]]
+   (let [ls      (mapv json->level raw-levels)
+         max-lvl (levels/max-level-of ls)
+         db'     (-> db
+                     (assoc :levels ls)
+                     (update :level min max-lvl)
+                     (update :unlocked min max-lvl))]
+     {:db db'
+      :fx [[::update-toolbox {:ws     (get-in db' [:bky :ws])
+                              :level  (:level db')
+                              :levels ls}]]})))
+
+(rf/reg-event-db
+ ::levels-fetch-failed
+ (fn [db [_ err]]
+   (js/console.warn "Failed to load custom levels, using built-in:" err)
+   db))
 
 (rf/reg-fx
  ::update-toolbox
- (fn [{:keys [ws level]}]
+ (fn [{:keys [ws level levels]}]
    (when ws
-     (.updateToolbox ^js ws (clj->js (levels/toolbox-for level))))))
+     (.updateToolbox ^js ws (clj->js (levels/toolbox-for levels level))))))
 
 (rf/reg-event-fx
  ::ws-created
  (fn [{:keys [db]} [_ ws observer]]
    {:db (update db :bky assoc :ws ws :observer observer)
-    :fx [[::update-toolbox {:ws ws :level (:level db)}]]}))
+    :fx [[::update-toolbox {:ws ws :level (:level db) :levels (:levels db)}]]}))
 
 (rf/reg-event-fx
  ::set-level
  (fn [{:keys [db]} [_ level]]
    {:db (assoc db :level level :challenge-result nil)
-    :fx [[::update-toolbox {:ws (get-in db [:bky :ws]) :level level}]]}))
+    :fx [[::update-toolbox {:ws     (get-in db [:bky :ws])
+                            :level  level
+                            :levels (:levels db)}]]}))
 
 (rf/reg-event-db
  ::ws-modified
@@ -127,7 +164,8 @@
    ;; Runs against the built-in sample tree (not an uploaded one), so
    ;; file-based challenges stay deterministic.
    (let [level     (:level db)
-         challenge (:challenge (levels/level level))
+         ls        (:levels db)
+         challenge (:challenge (levels/level ls level))
          ast       (some-> (get-in db [:bky :json]) ast/bky-ws->ast)
          output    (some-> ast javascript/emit (eval-js db/sample-fs-tree))
          status    (if (nil? ast)
@@ -137,7 +175,7 @@
                     :challenge-result {:level level :status status}
                     :exec-output output)
        (= :passed status)
-       (update :unlocked max (min levels/max-level (inc level)))))))
+       (update :unlocked max (min (levels/max-level-of ls) (inc level)))))))
 
 (defn bky-js->clj [bky]
   (cond

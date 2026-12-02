@@ -124,7 +124,7 @@
           ;; For the wrap-reload and use of #', see
           ;; https://tonitalksdev.com/clojure-ring-hot-reload-server-on-code-changes.
           (jetty/run-jetty (wrap-reload #'app)
-                           {:port 3001
+                           {:port 3030
                             :join? false}))
 )
 

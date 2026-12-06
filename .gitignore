@@ -21,6 +21,8 @@ node_modules
 **/*~
 .idea
 *.iml
+Session.vim
 .shadow-cljs
+shadow/
 resources/public/js/compiled
 resources/public/assets/blockly/media/

@@ -1,0 +1,18 @@
+# Properties from word_list.js that cross the JS/CLJS compilation boundary
+# and must not be renamed by Closure Compiler in release builds.
+
+# From the dynamic_list_create mixin (not part of Blockly core externs)
+addFirstInput
+itemCount
+minInputs
+
+# Local bridge property set in word_list.js init (never in any externs)
+superAppendValueInput
+
+# Blockly Block / Input methods (likely already in auto-generated externs,
+# listed here defensively)
+appendField
+appendValueInput
+setCheck
+setOutput
+setStyle

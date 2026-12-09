@@ -34,4 +34,5 @@
    :challenge-result nil
    :exec-output nil
    :fs-tree sample-fs-tree
+   :files-panel-open? true
    :bky {}})

@@ -89,6 +89,11 @@
    (assoc db :lang lang)))
 
 (rf/reg-event-db
+ ::toggle-files-panel
+ (fn [db _]
+   (update db :files-panel-open? not)))
+
+(rf/reg-event-db
  ::fs-uploaded
  (fn [db [_ paths]]
    (assoc db :fs-tree (fs/paths->tree paths))))

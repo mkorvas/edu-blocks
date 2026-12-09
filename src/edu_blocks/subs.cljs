@@ -45,6 +45,11 @@
    (:fs-tree db)))
 
 (rf/reg-sub
+ ::files-panel-open?
+ (fn [db _]
+   (:files-panel-open? db)))
+
+(rf/reg-sub
  ::code-output
  (fn [db _]
    (let [emit (emitters (:lang db) bash/emit)]

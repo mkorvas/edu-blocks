@@ -225,18 +225,38 @@
           (.then #(rf/dispatch [::ev/fs-uploaded (vec (array-seq %))]))))))
 
 (defn files-panel []
-  (let [tree @(rf/subscribe [::subs/fs-tree])]
-    [:div {:style {:flex           "0 0 250px"
+  (let [open? @(rf/subscribe [::subs/files-panel-open?])
+        tree  @(rf/subscribe [::subs/fs-tree])]
+    [:div {:style {:flex           "0 0 auto"
+                   :width          (if open? "250px" "29px")
                    :height         "100%"
                    :display        "flex"
                    :flex-direction "column"
                    :background     "#f7f7f7"
-                   :border-left    "1px solid #ddd"}}
-     [:div {:style {:padding "8px" :border-bottom "1px solid #ddd"}}
+                   :border-left    "1px solid #ddd"
+                   :overflow       "hidden"
+                   :transition     "width 0.2s ease"}}
+     [:div {:style {:padding       "6px"
+                    :border-bottom "1px solid #ddd"
+                    :flex-shrink   0
+                    :display       "flex"
+                    :align-items   "center"
+                    :gap           "6px"}}
+      [:button {:style    {:background  "none"
+                           :border      "none"
+                           :cursor      "pointer"
+                           :padding     "2px 4px"
+                           :color       "#666"
+                           :font-size   "14px"
+                           :flex-shrink 0}
+                :title    (if open? "Hide file tree" "Show file tree")
+                :on-click #(rf/dispatch [::ev/toggle-files-panel])}
+       [:i {:class (if open? "zmdi zmdi-chevron-right" "zmdi zmdi-chevron-left")}]]
       [:input {:type            "file"
                :webkitdirectory ""
                :title           "Load a folder as the file tree"
-               :style           {:max-width "100%" :font-size "12px"}
+               :style           {:min-width 0
+                                 :font-size "12px"}
                :on-change       on-dir-upload}]]
      [:div {:style {:flex        "1 1 auto"
                     :overflow    "auto"

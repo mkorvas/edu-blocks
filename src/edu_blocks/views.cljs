@@ -73,7 +73,7 @@
     :missing-blocks "Right output, but solve it with this level's new blocks."
     :no-script      "Add a script block first."))
 
-(defn- expected-output-modal [{:keys [expected args]} on-close]
+(defn- expected-output-modal [challenge on-close]
   (r/with-let [handle-key (fn [e] (when (= "Escape" (.-key e)) (on-close)))
                _          (.addEventListener js/document "keydown" handle-key)]
     [:div {:style    {:position        "fixed"
@@ -105,24 +105,27 @@
                             :line-height "1"}
                  :on-click on-close}
         "×"]]
-      (when (seq args)
-        [:div {:style {:margin-bottom "10px"
-                       :font-family   "monospace"
-                       :font-size     "13px"
-                       :color         "#555"}}
-         "$ script.sh " (str/join " " args)])
-      [:pre {:style {:margin     0
-                     :padding    "10px 14px"
-                     :background "#1e1e1e"
-                     :color      "#d4d4d4"
-                     :border-radius "4px"
-                     :font-family "monospace"
-                     :font-size  "13px"
-                     :white-space "pre"
-                     :overflow-x "auto"
-                     :max-height "60vh"
-                     :overflow-y "auto"}}
-       expected]]]
+      (for [[i {:keys [args expected]}] (map-indexed vector (levels/challenge-cases challenge))]
+        [:div {:key   i
+               :style {:margin-bottom "12px"}}
+         (when (seq args)
+           [:div {:style {:margin-bottom "6px"
+                          :font-family   "monospace"
+                          :font-size     "13px"
+                          :color         "#555"}}
+            "$ script.sh " (str/join " " args)])
+         [:pre {:style {:margin        0
+                        :padding       "10px 14px"
+                        :background    "#1e1e1e"
+                        :color         "#d4d4d4"
+                        :border-radius "4px"
+                        :font-family   "monospace"
+                        :font-size     "13px"
+                        :white-space   "pre"
+                        :overflow-x    "auto"
+                        :max-height    "40vh"
+                        :overflow-y    "auto"}}
+          expected]])]]
     (finally (.removeEventListener js/document "keydown" handle-key))))
 
 (defn level-bar []

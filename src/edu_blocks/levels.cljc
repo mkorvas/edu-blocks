@@ -75,9 +75,15 @@
   ([ls id] (some #(when (= id (:id %)) %) ls)))
 
 (defn unlocked-blocks
-  "The set of block types available at level-id."
+  "The set of block types available at level-id: the union of :blocks
+   introduced up to level-id plus any block named in :requires up to
+   that level (so a challenge can never require a block not in the toolbox)."
   ([level-id]    (unlocked-blocks levels level-id))
-  ([ls level-id] (into #{} (mapcat :blocks) (filter #(<= (:id %) level-id) ls))))
+  ([ls level-id]
+   (into #{}
+         (mapcat (fn [{:keys [blocks challenge]}]
+                   (concat blocks (:requires challenge))))
+         (filter #(<= (:id %) level-id) ls))))
 
 (def ^:private categories
   [{:name "Basics" :colour 180
@@ -211,12 +217,23 @@
 
 (def toolbox (toolbox-for max-level))
 
+(defn challenge-cases
+  "Normalises a challenge to a seq of {:args [...] :expected ...} maps.
+   Handles both {:cases [...]} and the legacy {:args [...] :expected ...} form."
+  [c]
+  (or (seq (:cases c))
+      [{:args (vec (:args c)) :expected (:expected c)}]))
+
 (defn check-challenge
-  "Judges a script AST and its output against a challenge. Returns
-   :passed, :wrong-output, or :missing-blocks (right output without
-   using this level's new blocks)."
-  [{:keys [expected requires]} ast output]
-  (cond
-    (not= expected output)                        :wrong-output
-    (not (every? (block-types ast) requires))     :missing-blocks
-    :else                                         :passed))
+  "Judges a script AST and its outputs against a challenge. outputs is
+   a vector aligned with (challenge-cases challenge). Returns :passed,
+   :wrong-output, or :missing-blocks."
+  [{:keys [requires] :as challenge} ast outputs]
+  (let [cases (challenge-cases challenge)]
+    (cond
+      (not (every? true? (map #(= (:expected %1) %2) cases outputs)))
+      :wrong-output
+      (not (every? (block-types ast) requires))
+      :missing-blocks
+      :else
+      :passed)))

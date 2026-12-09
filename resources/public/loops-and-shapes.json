@@ -42,9 +42,12 @@
     "description": "Draw shapes row by row using nested loops.",
     "blocks": [],
     "challenge": {
-      "task": "Print a filled rectangle of 3 rows and 5 columns of * characters.",
-      "expected": "*****\n*****\n*****\n",
-      "requires": ["bash_for", "bash_subst", "bash_seq"]
+      "task": "Print a filled rectangle of $1 rows and $2 columns using the character $3.",
+      "cases": [
+        {"args": ["3", "5", "*"], "expected": "*****\n*****\n*****\n"},
+        {"args": ["2", "4", "#"], "expected": "####\n####\n"}
+      ],
+      "requires": ["bash_for", "bash_subst", "bash_seq", "bash_var"]
     }
   },
   {
@@ -53,9 +56,12 @@
     "description": "Loop over a range of numbers using seq.",
     "blocks": ["bash_subst", "bash_seq"],
     "challenge": {
-      "task": "Print a right-angle triangle of x's: row 1 has 1 x, row 2 has 2, up to row 5 with 5.",
-      "expected": "x\nxx\nxxx\nxxxx\nxxxxx\n",
-      "requires": ["bash_for", "bash_subst", "bash_seq"]
+      "task": "Print a right-angle triangle $1 rows tall using the character $2: row 1 has 1 character, row 2 has 2, and so on.",
+      "cases": [
+        {"args": ["5", "x"], "expected": "x\nxx\nxxx\nxxxx\nxxxxx\n"},
+        {"args": ["3", "o"], "expected": "o\noo\nooo\n"}
+      ],
+      "requires": ["bash_for", "bash_subst", "bash_seq", "bash_var"]
     }
   },
   {
@@ -75,9 +81,12 @@
     "description": "Print only the border of a rectangle.",
     "blocks": [],
     "challenge": {
-      "task": "Print the outline of a 4-row, 6-column rectangle: * on the border, a space inside.",
-      "expected": "******\n*    *\n*    *\n******\n",
-      "requires": ["bash_for", "bash_if_else", "bash_compare_num"]
+      "task": "Print the outline of a $1-row, $2-column rectangle: * on the border, a space inside.",
+      "cases": [
+        {"args": ["4", "6"], "expected": "******\n*    *\n*    *\n******\n"},
+        {"args": ["3", "5"], "expected": "*****\n*   *\n*****\n"}
+      ],
+      "requires": ["bash_for", "bash_if_else", "bash_compare_num", "bash_var"]
     }
   },
   {
@@ -86,9 +95,12 @@
     "description": "Draw a tree shape by computing spaces and stars from the row number.",
     "blocks": [],
     "challenge": {
-      "task": "Print a 5-level spruce tree. For row i (1 to 5), print (5 − i) leading spaces followed by (2i − 1) stars. Then print a trunk: 4 spaces followed by |.",
-      "expected": "    *\n   ***\n  *****\n *******\n*********\n    |\n",
-      "requires": ["bash_for", "bash_arith", "bash_subst", "bash_seq"]
+      "task": "Print a spruce tree $1 levels tall. For row i (1 to $1), print ($1 − i) leading spaces followed by (2i − 1) stars. Then print a trunk: ($1 − 1) spaces followed by |.",
+      "cases": [
+        {"args": ["5"], "expected": "    *\n   ***\n  *****\n *******\n*********\n    |\n"},
+        {"args": ["3"], "expected": "  *\n ***\n*****\n  |\n"}
+      ],
+      "requires": ["bash_for", "bash_arith", "bash_subst", "bash_seq", "bash_var"]
     }
   }
 ]

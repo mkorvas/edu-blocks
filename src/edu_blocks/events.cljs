@@ -181,6 +181,11 @@
  (fn [db [_ output]]
    (assoc db :exec-output output)))
 
+(defn- format-case-output [{:keys [args]} output]
+  (if (seq args)
+    (str "$ script.sh " (str/join " " args) "\n" output)
+    output))
+
 (rf/reg-event-db
  ::check-challenge
  (fn [db _]
@@ -190,14 +195,18 @@
          ls        (:levels db)
          challenge (:challenge (levels/level ls level))
          ast       (some-> (get-in db [:bky :json]) ast/bky-ws->ast)
-         args      (vec (:args challenge))
-         output    (when ast (eval-js (javascript/emit ast) db/sample-fs-tree args))
+         cases     (levels/challenge-cases challenge)
+         code      (when ast (javascript/emit ast))
+         outputs   (when code
+                     (mapv #(eval-js code db/sample-fs-tree (vec (:args %))) cases))
          status    (if (nil? ast)
                      :no-script
-                     (levels/check-challenge challenge ast output))]
+                     (levels/check-challenge challenge ast outputs))
+         exec-out  (when outputs
+                     (str/join "\n" (map format-case-output cases outputs)))]
      (cond-> (assoc db
                     :challenge-result {:level level :status status}
-                    :exec-output output)
+                    :exec-output exec-out)
        (= :passed status)
        (update :unlocked max (min (levels/max-level-of ls) (inc level)))))))
 

@@ -16,3 +16,4 @@ appendValueInput
 setCheck
 setOutput
 setStyle
+setTooltip

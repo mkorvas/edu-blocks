@@ -45,6 +45,40 @@ function seq(from, to) {
   for (let i = from; i <= to; i++) out.push(i);
   return linesToText(out);
 }
+function cut(delim, n, text) {
+  if (text === '') return '';
+  return linesToText(splitLines(text).map(line => line.split(delim)[n - 1] ?? ''));
+}
+function tailFrom(n, text) {
+  if (text === '') return '';
+  return linesToText(splitLines(text).slice(n - 1));
+}
+function grepV(pattern, text) {
+  const re = new RegExp(pattern);
+  return linesToText(splitLines(text).filter(l => !re.test(l)));
+}
+function sortKey(delim, n, reverse, text) {
+  if (text === '') return '';
+  const lines = splitLines(text);
+  lines.sort((a, b) => {
+    const va = parseFloat(a.split(delim)[n - 1] ?? '') || 0;
+    const vb = parseFloat(b.split(delim)[n - 1] ?? '') || 0;
+    return reverse ? vb - va : va - vb;
+  });
+  return linesToText(lines);
+}
+function uniqC(text) {
+  if (text === '') return '';
+  const lines = splitLines(text);
+  const runs = [];
+  for (const line of lines) {
+    if (runs.length && runs[runs.length - 1][0] === line)
+      runs[runs.length - 1][1]++;
+    else
+      runs.push([line, 1]);
+  }
+  return linesToText(runs.map(([line, cnt]) => String(cnt).padStart(7) + ' ' + line));
+}
 
 const bufs = [''];
 const append = (s) => { bufs[bufs.length - 1] += s; };
@@ -62,6 +96,8 @@ const capture = (f) => {
 
 const code = fs.readFileSync(process.argv[2], 'utf8');
 new Function('console', 'process', 'cat', 'head', 'tail', 'grep',
-             'wcl', 'sort', 'uniq', 'seq', 'capture', code)(
-  sandboxConsole, sandboxProcess, cat, head, tail, grep, wcl, sort, uniq, seq, capture);
+             'wcl', 'sort', 'uniq', 'seq', 'capture',
+             'cut', 'tailFrom', 'grepV', 'sortKey', 'uniqC', code)(
+  sandboxConsole, sandboxProcess, cat, head, tail, grep, wcl, sort, uniq, seq, capture,
+  cut, tailFrom, grepV, sortKey, uniqC);
 process.stdout.write(bufs[0]);

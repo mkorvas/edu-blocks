@@ -81,6 +81,48 @@
   [from to]
   (lines->text (range from (inc to))))
 
+(defn- split-delimited [line delim]
+  #?(:clj  (str/split line
+                       (re-pattern (java.util.regex.Pattern/quote delim))
+                       -1)
+     :cljs (vec (.split line delim))))
+
+(defn cut-text [delim n text]
+  (if (= text "") ""
+    (lines->text (map #(nth (split-delimited % delim) (dec n) "")
+                      (str/split-lines text)))))
+
+(defn tail-from-text [n text]
+  (if (= text "") ""
+    (lines->text (drop (dec n) (str/split-lines text)))))
+
+(defn grep-v-text [pattern text]
+  (lines->text (remove #(re-find (re-pattern pattern) %)
+                       (str/split-lines text))))
+
+(defn sort-key-text [delim n reverse? text]
+  (if (= text "") ""
+    (let [parse-num #?(:clj  #(try (Double/parseDouble %)
+                                   (catch Exception _ 0.0))
+                       :cljs #(let [v (js/parseFloat %)]
+                                (if (js/isNaN v) 0 v)))
+          key-fn    #(-> (split-delimited % delim) (nth (dec n) "") parse-num)
+          sorted    (sort-by key-fn (str/split-lines text))]
+      (lines->text (if reverse? (reverse sorted) sorted)))))
+
+(defn- pad-left [n width]
+  (let [s (str n)]
+    (str (apply str (repeat (max 0 (- width (count s))) " ")) s)))
+
+(defn uniq-c-text [text]
+  (if (= text "") ""
+    (let [runs (reduce (fn [runs line]
+                         (if (= line (first (peek runs)))
+                           (update-in runs [(dec (count runs)) 1] inc)
+                           (conj runs [line 1])))
+                       [] (str/split-lines text))]
+      (lines->text (map (fn [[line cnt]] (str (pad-left cnt 7) " " line)) runs)))))
+
 (defn paths->tree
   "Builds a file-tree node from entries {:path relative-path-string
    :content text-or-nil}, the paths as given by the File API's

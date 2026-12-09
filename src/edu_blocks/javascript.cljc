@@ -141,6 +141,21 @@
 (defmethod emit "bash_uniq" [{:keys [args]}]
   (emit-stage {:type "bash_uniq" :args args} nil))
 
+(defmethod emit "bash_cut" [{:keys [args]}]
+  (emit-stage {:type "bash_cut" :args args} nil))
+
+(defmethod emit "bash_tail_from" [{:keys [args]}]
+  (emit-stage {:type "bash_tail_from" :args args} nil))
+
+(defmethod emit "bash_grep_v" [{:keys [args]}]
+  (emit-stage {:type "bash_grep_v" :args args} nil))
+
+(defmethod emit "bash_sort_key" [{:keys [args]}]
+  (emit-stage {:type "bash_sort_key" :args args} nil))
+
+(defmethod emit "bash_uniq_c" [{:keys [args]}]
+  (emit-stage {:type "bash_uniq_c" :args args} nil))
+
 (defn- emit-stage
   "Emits a Command in a (possibly pipe-) context; when stdin is a JS
    expression (variable name), the filter commands read from it if
@@ -160,6 +175,20 @@
       (str "sort(" source ")")
       "bash_uniq"
       (str "uniq(" source ")")
+      "bash_cut"
+      (str "cut(" (emit (:DELIM (:args cmd))) ", Number("
+           (emit (:N (:args cmd))) "), " source ")")
+      "bash_tail_from"
+      (str "tailFrom(Number(" (emit (:N (:args cmd))) "), " source ")")
+      "bash_grep_v"
+      (str "grepV(" (emit (:PATTERN (:args cmd))) ", " source ")")
+      "bash_sort_key"
+      (let [dir (:DIR (:args cmd))]
+        (str "sortKey(" (emit (:DELIM (:args cmd))) ", Number("
+             (emit (:N (:args cmd))) "), "
+             (if (= "DESC" dir) "true" "false") ", " source ")"))
+      "bash_uniq_c"
+      (str "uniqC(" source ")")
       (emit cmd))))
 
 (defmethod emit "bash_run" [{:keys [args]}]

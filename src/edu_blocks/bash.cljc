@@ -185,5 +185,29 @@
   (let [a (when (some? (:ARGS args)) (emit (:ARGS args)))]
     (if (seq a) (str (:NAME args) " " a) (:NAME args))))
 
+(defmethod emit "bash_cut" [{:keys [args]}]
+  (str "cut -d " (emit (:DELIM args)) " -f " (emit (:N args))
+       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+
+(defmethod emit "bash_tail_from" [{:keys [args]}]
+  (str "tail -n +" (emit (:N args))
+       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+
+(defmethod emit "bash_grep_v" [{:keys [args]}]
+  (str "grep -v " (emit (:PATTERN args))
+       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+
+(defmethod emit "bash_sort_key" [{:keys [args]}]
+  (let [n   (emit (:N args))
+        dir (:DIR args)]
+    (str "LC_ALL=C sort -t " (emit (:DELIM args))
+         " -k" n "," n "n"
+         (when (= "DESC" dir) " -r")
+         (when (some? (:FILE args)) (str " " (emit (:FILE args)))))))
+
+(defmethod emit "bash_uniq_c" [{:keys [args]}]
+  (str "uniq -c"
+       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+
 (defmethod emit :default [{:keys [type]}]
   (str "# unknown block: " type))

@@ -35,7 +35,12 @@
    "bash_func_def"    {:fields [:NAME] :inputs [:ARGS] :stmts [:BODY]}
    "bash_func_call"   {:fields [:NAME] :inputs [:ARGS]}
    "bash_arg_list"    {:varargs [:ARGS]}
-   "bash_arg_name"    {:fields [:NAME]}})
+   "bash_arg_name"    {:fields [:NAME]}
+   "bash_cut"         {:inputs [:DELIM :N :FILE]}
+   "bash_tail_from"   {:inputs [:N :FILE]}
+   "bash_grep_v"      {:inputs [:PATTERN :FILE]}
+   "bash_sort_key"    {:fields [:DIR] :inputs [:DELIM :N :FILE]}
+   "bash_uniq_c"      {:inputs [:FILE]}})
 
 (declare bky-block->ast)
 

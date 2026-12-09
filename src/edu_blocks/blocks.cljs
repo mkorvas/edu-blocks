@@ -236,7 +236,51 @@
      :inputsInline true
      :output       "Condition"
      :tooltip      "Compares the two values as numbers."
-     :colour       230}]))
+     :colour       230}
+    {:type         "bash_cut"
+     :message0     "cut -d %1 -f %2 %3"
+     :args0        [{:type "input_value" :name "DELIM" :check "String"}
+                    {:type "input_value" :name "N" :check "Number"}
+                    {:type "input_value" :name "FILE" :check "String"}]
+     :inputsInline true
+     :output       "Command"
+     :tooltip      "Extracts column N from text, using DELIM as the separator."
+     :colour       210}
+    {:type         "bash_tail_from"
+     :message0     "tail -n +%1 %2"
+     :args0        [{:type "input_value" :name "N" :check "Number"}
+                    {:type "input_value" :name "FILE" :check "String"}]
+     :inputsInline true
+     :output       "Command"
+     :tooltip      "Prints all lines starting from line N (skips the first N-1 lines)."
+     :colour       210}
+    {:type         "bash_grep_v"
+     :message0     "grep -v %1 %2"
+     :args0        [{:type "input_value" :name "PATTERN" :check "String"}
+                    {:type "input_value" :name "FILE" :check "String"}]
+     :inputsInline true
+     :output       "Command"
+     :tooltip      "Prints the lines that do NOT match the pattern."
+     :colour       210}
+    {:type         "bash_sort_key"
+     :message0     "sort -t %1 -k %2 %3 %4"
+     :args0        [{:type "input_value" :name "DELIM" :check "String"}
+                    {:type "input_value" :name "N" :check "Number"}
+                    {:type    "field_dropdown"
+                     :name    "DIR"
+                     :options [["↑" "ASC"] ["↓" "DESC"]]}
+                    {:type "input_value" :name "FILE" :check "String"}]
+     :inputsInline true
+     :output       "Command"
+     :tooltip      "Sorts lines by the Nth field (delimiter-separated), numerically."
+     :colour       210}
+    {:type         "bash_uniq_c"
+     :message0     "uniq -c %1"
+     :args0        [{:type "input_value" :name "FILE" :check "String"}]
+     :inputsInline true
+     :output       "Command"
+     :tooltip      "Counts adjacent repeated lines; sort first to count all occurrences."
+     :colour       210}]))
 
 (defn define-blocks! []
   (let [defs (b/common.createBlockDefinitionsFromJsonArray configs)]

@@ -140,18 +140,25 @@
         wcl     (fn [text] (fs/wc-l-text text))
         sort*   (fn [text] (fs/sort-text text))
         uniq    (fn [text] (fs/uniq-text text))
-        seq*    (fn [from to] (fs/seq-text from to))
-        capture (fn [f]
-                  (swap! bufs conj "")
-                  (try
-                    (f)
-                    (peek @bufs)
-                    (finally
-                      (swap! bufs pop))))]
+        seq*      (fn [from to] (fs/seq-text from to))
+        cut       (fn [delim n text] (fs/cut-text delim n text))
+        tail-from (fn [n text] (fs/tail-from-text n text))
+        grep-v    (fn [pattern text] (fs/grep-v-text pattern text))
+        sort-key  (fn [delim n reverse? text] (fs/sort-key-text delim n reverse? text))
+        uniq-c    (fn [text] (fs/uniq-c-text text))
+        capture   (fn [f]
+                    (swap! bufs conj "")
+                    (try
+                      (f)
+                      (peek @bufs)
+                      (finally
+                        (swap! bufs pop))))]
     (try
       ((js/Function. "console" "process" "cat" "head" "tail" "grep"
-                     "wcl" "sort" "uniq" "seq" "capture" "__args" code)
-       console process cat head tail grep wcl sort* uniq seq* capture (into-array args))
+                     "wcl" "sort" "uniq" "seq" "capture" "__args"
+                     "cut" "tailFrom" "grepV" "sortKey" "uniqC" code)
+       console process cat head tail grep wcl sort* uniq seq* capture (into-array args)
+       cut tail-from grep-v sort-key uniq-c)
       (catch :default e
         (append! (str "Error: " (ex-message e)))))
     (first @bufs)))

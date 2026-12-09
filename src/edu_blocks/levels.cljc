@@ -128,7 +128,22 @@
                {:kind   "block"
                 :type   "bash_seq"
                 :inputs {:FROM {:shadow {:type "bash_number" :fields {:NUM 1}}}
-                         :TO   {:shadow {:type "bash_number" :fields {:NUM 10}}}}}]}
+                         :TO   {:shadow {:type "bash_number" :fields {:NUM 10}}}}}
+               {:kind   "block"
+                :type   "bash_tail_from"
+                :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
+               {:kind   "block"
+                :type   "bash_grep_v"
+                :inputs {:PATTERN {:shadow {:type "bash_string" :fields {:TEXT "header"}}}}}
+               {:kind   "block"
+                :type   "bash_cut"
+                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT "|"}}}
+                         :N     {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
+               {:kind   "block"
+                :type   "bash_sort_key"
+                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT "|"}}}
+                         :N     {:shadow {:type "bash_number" :fields {:NUM 1}}}}}
+               {:kind "block" :type "bash_uniq_c"}]}
    {:name "Pipelines" :colour 180
     :contents [{:kind "block" :type "bash_pipe"}
                ;; a two-stage pipeline: cat a file, grep its lines

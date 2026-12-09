@@ -54,6 +54,12 @@
 (defmethod emit "bash_var" [{:keys [args]}]
   (str "\"$" (:VAR args) "\""))
 
+(defmethod emit "bash_star_args" [_]
+  "\"$*\"")
+
+(defmethod emit "bash_at_args" [_]
+  "\"$@\"")
+
 (defmethod emit "bash_assign" [{:keys [args]}]
   (str (:VAR args) "=" (emit (:VALUE args))))
 

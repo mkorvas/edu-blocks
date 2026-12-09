@@ -1,5 +1,6 @@
 (ns edu-blocks.events
   (:require
+    [clojure.string :as str]
     [re-frame.core :as rf]
 
     [edu-blocks.ast :as ast]
@@ -112,12 +113,17 @@
       (throw (js/Error. (str cmd ": " path ": cannot read a binary file")))
       :else (:content node))))
 
+(defn- parse-args [s]
+  (let [t (str/trim s)]
+    (if (str/blank? t) [] (str/split t #"\s+"))))
+
 (defn eval-js
   "Evaluates JS code with console.log and process.stdout.write redirected
    into a buffer stack (so nested captures for $(...) get their own),
    and with command helpers (cat, head, grep, seq) backed by the virtual
-   file tree; returns the outer buffer once execution ends."
-  [code fs-tree]
+   file tree; returns the outer buffer once execution ends.
+   args is a vector of strings bound to $1, $2, ... inside the script."
+  [code fs-tree args]
   (let [bufs    (atom [""])
         append! (fn [s] (swap! bufs update (dec (count @bufs)) str s))
         console #js {:log (fn [x] (append! (str x "\n")))}
@@ -139,16 +145,21 @@
                       (swap! bufs pop))))]
     (try
       ((js/Function. "console" "process" "cat" "head" "tail" "grep"
-                     "wcl" "sort" "uniq" "seq" "capture" code)
-       console process cat head tail grep wcl sort* uniq seq* capture)
+                     "wcl" "sort" "uniq" "seq" "capture" "__args" code)
+       console process cat head tail grep wcl sort* uniq seq* capture (into-array args))
       (catch :default e
         (append! (str "Error: " (ex-message e)))))
     (first @bufs)))
 
 (rf/reg-fx
  ::eval-js
- (fn [{:keys [code fs-tree]}]
-   (rf/dispatch [::script-ran (eval-js code fs-tree)])))
+ (fn [{:keys [code fs-tree args]}]
+   (rf/dispatch [::script-ran (eval-js code fs-tree args)])))
+
+(rf/reg-event-db
+ ::set-run-args
+ (fn [db [_ s]]
+   (assoc db :run-args s)))
 
 (rf/reg-event-fx
  ::run-script
@@ -156,7 +167,9 @@
    (when-let [code (some-> (get-in db [:bky :json])
                            ast/bky-ws->ast
                            javascript/emit)]
-     {:fx [[::eval-js {:code code :fs-tree (:fs-tree db)}]]})))
+     {:fx [[::eval-js {:code    code
+                       :fs-tree (:fs-tree db)
+                       :args    (parse-args (:run-args db))}]]})))
 
 (rf/reg-event-db
  ::script-ran
@@ -172,7 +185,8 @@
          ls        (:levels db)
          challenge (:challenge (levels/level ls level))
          ast       (some-> (get-in db [:bky :json]) ast/bky-ws->ast)
-         output    (some-> ast javascript/emit (eval-js db/sample-fs-tree))
+         args      (vec (:args challenge))
+         output    (when ast (eval-js (javascript/emit ast) db/sample-fs-tree args))
          status    (if (nil? ast)
                      :no-script
                      (levels/check-challenge challenge ast output))]

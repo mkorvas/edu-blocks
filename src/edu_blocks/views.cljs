@@ -171,14 +171,31 @@
                     :background     "#0a0a0a"
                     :border-top     "2px solid #333"}}
       [:div {:style {:padding     "8px 12px"
-                     :flex-shrink 0}}
+                     :flex-shrink 0
+                     :display     "flex"
+                     :align-items "center"
+                     :gap         "8px"}}
        [:button {:class    "btn btn-sm btn-success"
                  :style    {:border-radius "20px"
                             :padding-left  "14px"
-                            :padding-right "14px"}
+                            :padding-right "14px"
+                            :flex-shrink   0}
                  :on-click #(rf/dispatch [::ev/run-script])}
         [:i {:class "zmdi zmdi-play" :style {:margin-right "5px"}}]
-        "Run"]]
+        "Run"]
+       [:input {:type        "text"
+                :placeholder "$1 $2 …"
+                :value       @(rf/subscribe [::subs/run-args])
+                :style       {:flex          "1 1 auto"
+                              :min-width     0
+                              :background    "#1a1a1a"
+                              :color         "#ccc"
+                              :border        "1px solid #444"
+                              :border-radius "4px"
+                              :padding       "2px 8px"
+                              :font-family   "monospace"
+                              :font-size     "12px"}
+                :on-change   #(rf/dispatch [::ev/set-run-args (.. % -target -value)])}]]
       [:pre {:style {:margin      0
                      :padding     "0 12px 12px"
                      :flex        "1 1 auto"

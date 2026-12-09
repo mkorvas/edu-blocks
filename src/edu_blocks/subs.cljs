@@ -50,6 +50,11 @@
    (:files-panel-open? db)))
 
 (rf/reg-sub
+ ::run-args
+ (fn [db _]
+   (:run-args db)))
+
+(rf/reg-sub
  ::code-output
  (fn [db _]
    (let [emit (emitters (:lang db) bash/emit)]

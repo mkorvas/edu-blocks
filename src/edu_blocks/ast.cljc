@@ -11,6 +11,8 @@
    "bash_word_list" {:varargs [:ARGS]}
    "bash_string"    {:fields [:TEXT]}
    "bash_var"       {:fields [:VAR]}
+   "bash_star_args" {}
+   "bash_at_args"   {}
    "bash_assign"    {:fields [:VAR] :inputs [:VALUE]}
    "bash_subst"     {:stmts [:CMD]}
    "bash_subst_str" {:stmts [:CMD]}

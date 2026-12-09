@@ -17,7 +17,7 @@
                 :requires #{"bash_echo"}}}
    {:id 2 :label "Variables"
     :description "Store values and read them back."
-    :blocks #{"bash_assign" "bash_var"}
+    :blocks #{"bash_assign" "bash_var" "bash_star_args" "bash_at_args"}
     :challenge {:task     "Store Bob in a variable, then print the variable."
                 :expected "Bob\n"
                 :requires #{"bash_assign" "bash_var"}}}
@@ -93,7 +93,9 @@
                                                                  :fields {:TEXT "Hello, world!"}}}}}}}}]}
    {:name "Variables" :colour 330
     :contents [{:kind "block" :type "bash_assign"}
-               {:kind "block" :type "bash_var"}]}
+               {:kind "block" :type "bash_var"}
+               {:kind "block" :type "bash_star_args"}
+               {:kind "block" :type "bash_at_args"}]}
    {:name "Numbers" :colour 210
     :contents [{:kind "block" :type "bash_number"}
                {:kind   "block"

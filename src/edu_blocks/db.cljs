@@ -35,4 +35,5 @@
    :exec-output nil
    :fs-tree sample-fs-tree
    :files-panel-open? true
+   :run-args ""
    :bky {}})

@@ -39,7 +39,17 @@
      :message0 "$%1"
      :args0   [{:type "field_input" :name "VAR" :text "i"}]
      :output  "String"
-     :tooltip "Reads the value of a variable."
+     :tooltip "Reads the value of a variable; use 1, 2, 3 … for the script's positional arguments ($1, $2, $3)."
+     :colour  330}
+    {:type    "bash_star_args"
+     :message0 "$*"
+     :output  "String"
+     :tooltip "All script arguments joined into one space-separated string."
+     :colour  330}
+    {:type    "bash_at_args"
+     :message0 "$@"
+     :output  "WordList"
+     :tooltip "All script arguments as separate words; use in a for loop to process each one."
      :colour  330}
     {:type              "bash_assign"
      :message0          "set %1 to %2"

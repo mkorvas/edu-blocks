@@ -42,9 +42,7 @@
   (str/join "\n" (map emit-group (group-pipes stmts))))
 
 (defmethod emit "bash_script" [{:keys [args]}]
-  ;; __args holds a bash function's positional parameters; the script-
-  ;; level empty default makes $1, $2, ... expand to "" outside a call.
-  (str "var __args = [];\n" (emit-stmts (:STMTS args))))
+  (emit-stmts (:STMTS args)))
 
 (defmethod emit "bash_echo" [{:keys [args]}]
   ;; As a Command, echo evaluates to the text it would have printed
@@ -76,6 +74,12 @@
     (if (re-matches #"\d+" v)
       (str "(__args[" (dec (parse-long v)) "] ?? \"\")")
       v)))
+
+(defmethod emit "bash_star_args" [_]
+  "__args.join(\" \")")
+
+(defmethod emit "bash_at_args" [_]
+  "[...__args]")
 
 (defmethod emit "bash_assign" [{:keys [args]}]
   ;; var, not let: repeated set-blocks for the same name would make

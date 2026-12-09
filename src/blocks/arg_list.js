@@ -24,4 +24,5 @@ argListBlock.init = function() {
     this.appendValueInput(`ADD${i}`);
   }
   this.setOutput(true, 'ArgList');
+  this.setTooltip('A list of argument names for a function definition.');
 };

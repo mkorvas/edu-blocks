@@ -8,6 +8,7 @@
    [{:type        "bash_script"
      :message0    "script %1"
      :args0       [{:type "input_statement" :name "STMTS" :check "Stmt"}]
+     :tooltip     "The top-level container for a script; all statements inside run in order."
      :colour      290}
     {:type         "bash_echo"
      :message0     "echo %1 newline %2"
@@ -26,16 +27,19 @@
      :inputsInline      true
      :previousStatement "Stmt"
      :nextStatement     "Stmt"
+     :tooltip           "Loops over each word in a list, running the body once with the variable set to that word."
      :colour            120}
     {:type    "bash_string"
      :message0 "\"%1\""
      :args0   [{:type "field_input" :name "TEXT" :text "hello"}]
      :output  "String"
+     :tooltip "A literal text string; double-quoted in the output."
      :colour  0}
     {:type    "bash_var"
      :message0 "$%1"
      :args0   [{:type "field_input" :name "VAR" :text "i"}]
      :output  "String"
+     :tooltip "Reads the value of a variable."
      :colour  330}
     {:type              "bash_assign"
      :message0          "set %1 to %2"
@@ -44,6 +48,7 @@
      :inputsInline      true
      :previousStatement "Stmt"
      :nextStatement     "Stmt"
+     :tooltip           "Sets a variable to a value; read it back with the $ block."
      :colour            330}
     {:type     "bash_subst"
      :message0 "$( %1 )"
@@ -63,6 +68,7 @@
                     {:type "input_value" :name "TO" :check ["Number" "String"]}]
      :inputsInline true
      :output       "Command"
+     :tooltip      "Generates integers from start to end, one per line; wrap in $(...) to loop over them."
      :colour       210}
     {:type         "bash_cat"
      :message0     "cat %1"
@@ -139,6 +145,7 @@
      :args1             [{:type "input_statement" :name "THEN" :check "Stmt"}]
      :previousStatement "Stmt"
      :nextStatement     "Stmt"
+     :tooltip           "Runs the body only if the condition is true."
      :colour            60}
     {:type              "bash_if_else"
      :message0          "if %1"
@@ -149,6 +156,7 @@
      :args2             [{:type "input_statement" :name "ELSE" :check "Stmt"}]
      :previousStatement "Stmt"
      :nextStatement     "Stmt"
+     :tooltip           "Runs the first body if the condition is true, the second body otherwise."
      :colour            60}
     {:type         "bash_compare"
      :message0     "%1 %2 %3 %4"
@@ -166,6 +174,7 @@
      :message0 "%1"
      :args0   [{:type "field_number" :name "NUM" :value 0}]
      :output  ["Number" "String"]
+     :tooltip "A literal integer value."
      :colour  210}
     {:type         "bash_arith"
      :message0     "%1 %2 %3"

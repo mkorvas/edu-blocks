@@ -24,4 +24,5 @@ wordListBlock.init = function() {
     this.appendValueInput(`ADD${i}`);
   }
   this.setOutput(true, 'WordList');
+  this.setTooltip('A list of words; use as a loop list or function arguments.');
 };

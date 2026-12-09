@@ -61,3 +61,12 @@
      (some-> (get-in db [:bky :json])
              ast/bky-ws->ast
              emit))))
+
+(comment
+
+ (require '[re-frame.db :as rfdb])
+
+ (let [db (deref rfdb/app-db)]
+   (get-in db [:bky :json]))
+
+ )

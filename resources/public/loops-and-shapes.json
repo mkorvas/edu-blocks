@@ -1,0 +1,94 @@
+[
+  {
+    "id": 1,
+    "label": "Loops over lists",
+    "description": "Repeat steps for a fixed list of values.",
+    "blocks": [
+      "bash_script", "bash_run", "bash_echo", "bash_string",
+      "bash_var", "bash_assign", "bash_number",
+      "bash_for", "bash_word_list"
+    ],
+    "challenge": {
+      "task": "Using a loop over a word list, print a, b, c, d each on its own line.",
+      "expected": "a\nb\nc\nd\n",
+      "requires": ["bash_for", "bash_word_list"]
+    }
+  },
+  {
+    "id": 2,
+    "label": "Counting loops",
+    "description": "Loop over a range of numbers using seq.",
+    "blocks": ["bash_subst", "bash_seq"],
+    "challenge": {
+      "task": "Print a right-angle triangle of x's: row 1 has 1 x, row 2 has 2, up to row 5 with 5.",
+      "expected": "x\nxx\nxxx\nxxxx\nxxxxx\n",
+      "requires": ["bash_for", "bash_subst", "bash_seq"]
+    }
+  },
+  {
+    "id": 3,
+    "label": "Decisions",
+    "description": "Choose what to print based on a condition.",
+    "blocks": ["bash_if_else", "bash_compare_num", "bash_if", "bash_compare"],
+    "challenge": {
+      "task": "For each number i from 1 to 4, print the number, then a colon and space, then small if i is at most 2 or big otherwise (e.g. 2: small, 3: big).",
+      "expected": "1: small\n2: small\n3: big\n4: big\n",
+      "requires": ["bash_if_else", "bash_compare_num"]
+    }
+  },
+  {
+    "id": 4,
+    "label": "Parity",
+    "description": "Use the remainder operator to test whether a number is odd or even.",
+    "blocks": ["bash_arith"],
+    "challenge": {
+      "task": "For each number i from 1 to 6, print i, then a colon and space, then odd or even.",
+      "expected": "1: odd\n2: even\n3: odd\n4: even\n5: odd\n6: even\n",
+      "requires": ["bash_arith", "bash_if_else", "bash_compare_num"]
+    }
+  },
+  {
+    "id": 5,
+    "label": "Mixed output",
+    "description": "Combine conditions and inner loops to vary the output per row.",
+    "blocks": [],
+    "challenge": {
+      "task": "For each i from 1 to 7: if i is even, print i on its own line; if i is odd, print the numbers 1 through i with no spaces between them (e.g. 123 for i = 3).",
+      "expected": "1\n2\n123\n4\n12345\n6\n1234567\n",
+      "requires": ["bash_if_else", "bash_arith", "bash_for", "bash_subst"]
+    }
+  },
+  {
+    "id": 6,
+    "label": "Filled rectangle",
+    "description": "Draw shapes row by row using nested loops.",
+    "blocks": [],
+    "challenge": {
+      "task": "Print a filled rectangle of 3 rows and 5 columns of * characters.",
+      "expected": "*****\n*****\n*****\n",
+      "requires": ["bash_for", "bash_subst", "bash_seq"]
+    }
+  },
+  {
+    "id": 7,
+    "label": "Rectangle outline",
+    "description": "Print only the border of a rectangle.",
+    "blocks": [],
+    "challenge": {
+      "task": "Print the outline of a 4-row, 6-column rectangle: * on the border, a space inside.",
+      "expected": "******\n*    *\n*    *\n******\n",
+      "requires": ["bash_for", "bash_if_else", "bash_compare_num"]
+    }
+  },
+  {
+    "id": 8,
+    "label": "Spruce tree",
+    "description": "Draw a tree shape by computing spaces and stars from the row number.",
+    "blocks": [],
+    "challenge": {
+      "task": "Print a 5-level spruce tree. For row i (1 to 5), print (5 − i) leading spaces followed by (2i − 1) stars.",
+      "expected": "    *\n   ***\n  *****\n *******\n*********\n",
+      "requires": ["bash_for", "bash_arith", "bash_subst", "bash_seq"]
+    }
+  }
+]

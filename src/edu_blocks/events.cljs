@@ -95,6 +95,11 @@
    (update db :files-panel-open? not)))
 
 (rf/reg-event-db
+ ::set-show-expected
+ (fn [db [_ v]]
+   (assoc db :show-expected? v)))
+
+(rf/reg-event-db
  ::fs-uploaded
  (fn [db [_ paths]]
    (assoc db :fs-tree (fs/paths->tree paths))))

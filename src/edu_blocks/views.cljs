@@ -73,17 +73,71 @@
     :missing-blocks "Right output, but solve it with this level's new blocks."
     :no-script      "Add a script block first."))
 
+(defn- expected-output-modal [{:keys [expected args]} on-close]
+  (r/with-let [handle-key (fn [e] (when (= "Escape" (.-key e)) (on-close)))
+               _          (.addEventListener js/document "keydown" handle-key)]
+    [:div {:style    {:position        "fixed"
+                      :inset           "0"
+                      :background      "rgba(0,0,0,0.45)"
+                      :z-index         1000
+                      :display         "flex"
+                      :align-items     "center"
+                      :justify-content "center"}
+           :on-click on-close}
+     [:div {:style    {:background    "#fff"
+                       :border-radius "6px"
+                       :padding       "20px 24px"
+                       :min-width     "280px"
+                       :max-width     "480px"
+                       :box-shadow    "0 8px 32px rgba(0,0,0,0.25)"}
+            :on-click #(.stopPropagation %)}
+      [:div {:style {:display         "flex"
+                     :justify-content "space-between"
+                     :align-items     "center"
+                     :margin-bottom   "12px"}}
+       [:strong "Expected output"]
+       [:button {:style    {:background  "none"
+                            :border      "none"
+                            :cursor      "pointer"
+                            :font-size   "20px"
+                            :color       "#888"
+                            :padding     "0"
+                            :line-height "1"}
+                 :on-click on-close}
+        "×"]]
+      (when (seq args)
+        [:div {:style {:margin-bottom "10px"
+                       :font-family   "monospace"
+                       :font-size     "13px"
+                       :color         "#555"}}
+         "$ script.sh " (str/join " " args)])
+      [:pre {:style {:margin     0
+                     :padding    "10px 14px"
+                     :background "#1e1e1e"
+                     :color      "#d4d4d4"
+                     :border-radius "4px"
+                     :font-family "monospace"
+                     :font-size  "13px"
+                     :white-space "pre"
+                     :overflow-x "auto"
+                     :max-height "60vh"
+                     :overflow-y "auto"}}
+       expected]]]
+    (finally (.removeEventListener js/document "keydown" handle-key))))
+
 (defn level-bar []
   (let [level    @(rf/subscribe [::subs/level])
         unlocked @(rf/subscribe [::subs/unlocked])
         result   @(rf/subscribe [::subs/challenge-result])
         ls       @(rf/subscribe [::subs/levels])
+        show?    @(rf/subscribe [::subs/show-expected?])
         max-lvl  (levels/max-level-of ls)
         choices  (into [] (comp (filter #(<= (:id %) unlocked))
                                 (map #(hash-map :id (:id %)
                                                 :label (str "Level " (:id %) " — " (:label %)))))
                        ls)
-        {:keys [description challenge]} (levels/level ls level)]
+        {:keys [description challenge]} (levels/level ls level)
+        close    #(rf/dispatch [::ev/set-show-expected false])]
     [:div {:style {:padding       "6px 8px"
                    :background    "#f7f7f7"
                    :border-bottom "1px solid #ddd"}}
@@ -104,6 +158,11 @@
       :children
       [[:span [:b "Challenge: "] (:task challenge)]
        [button
+        :label    "Expected"
+        :class    "btn-secondary"
+        :style    {:padding "2px 10px"}
+        :on-click #(rf/dispatch [::ev/set-show-expected true])]
+       [button
         :label    "Check"
         :class    "btn-primary"
         :style    {:padding "2px 10px"}
@@ -112,7 +171,9 @@
          [:span {:style {:color (if (= :passed (:status result))
                                   "#2a7d2a"
                                   "#b03030")}}
-          (challenge-feedback (assoc result :max-level max-lvl))])]]]))
+          (challenge-feedback (assoc result :max-level max-lvl))])]]
+     (when show?
+       [expected-output-modal challenge close])]))
 
 (defn blockly-pane []
   [:div {:style {:flex           "1 1 auto"

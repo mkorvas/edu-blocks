@@ -50,6 +50,11 @@
    (:files-panel-open? db)))
 
 (rf/reg-sub
+ ::show-expected?
+ (fn [db _]
+   (:show-expected? db)))
+
+(rf/reg-sub
  ::run-args
  (fn [db _]
    (:run-args db)))

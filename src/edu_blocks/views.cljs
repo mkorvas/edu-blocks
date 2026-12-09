@@ -15,7 +15,7 @@
 (def ws-config
   (clj->js
    {:toolbox  levels/toolbox
-    :media    "/assets/blockly/"
+    :media    "assets/blockly/"
     :grid     {:spacing 20 :length 3 :colour "#ccc" :snap true}
     :zoom     {:controls true}
     :trashcan true

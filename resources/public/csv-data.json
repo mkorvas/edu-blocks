@@ -1,0 +1,69 @@
+[
+  {
+    "id": 1,
+    "label": "Count records",
+    "description": "Browse the books catalog and count its rows.",
+    "blocks": ["bash_script", "bash_run", "bash_string", "bash_number",
+               "bash_cat", "bash_wc_l", "bash_head", "bash_grep", "bash_pipe"],
+    "challenge": {
+      "task": "How many lines (including the header) does /home/bob/books.csv have?",
+      "expected": "21\n",
+      "requires": ["bash_wc_l"]
+    }
+  },
+  {
+    "id": 2,
+    "label": "Skip the header",
+    "description": "Use tail -n +2 to start from the second line.",
+    "blocks": ["bash_tail_from"],
+    "challenge": {
+      "task": "How many books (not counting the header) are in the catalog?",
+      "expected": "20\n",
+      "requires": ["bash_tail_from", "bash_pipe"]
+    }
+  },
+  {
+    "id": 3,
+    "label": "Extract a column",
+    "description": "Use cut to pull out a single pipe-delimited field.",
+    "blocks": ["bash_cut"],
+    "challenge": {
+      "task": "Print just the titles (column 2) of all books, without the header.",
+      "expected": "Terre des hommes\nBoyhood\nA Little Princess\nThe Law of Success\nThe Hobbit\nTitus Andronicus\nThe Bridge of San Luis Rey\nR.U.R.\nBabička\nOsudy dobrého vojáka Švejka za světové války\nNa západ od Stínadel\nKrakatit\nPride and Prejudice\nAnimal Farm\nDon Quixote\nThe Master and Margarita\nDívka s dračím tetováním\nSlaughterhouse-Five\nCatch-22\nVálka s mloky\n",
+      "requires": ["bash_cut"]
+    }
+  },
+  {
+    "id": 4,
+    "label": "Filter rows",
+    "description": "Use grep -v to drop lines that match a pattern.",
+    "blocks": ["bash_grep_v"],
+    "challenge": {
+      "task": "Print the titles (column 2) of all books that are NOT in the Drama genre. Skip the header first.",
+      "expected": "Terre des hommes\nBoyhood\nThe Law of Success\nThe Hobbit\nR.U.R.\nBabička\nOsudy dobrého vojáka Švejka za světové války\nNa západ od Stínadel\nKrakatit\nPride and Prejudice\nAnimal Farm\nDon Quixote\nThe Master and Margarita\nDívka s dračím tetováním\nSlaughterhouse-Five\nCatch-22\nVálka s mloky\n",
+      "requires": ["bash_grep_v"]
+    }
+  },
+  {
+    "id": 5,
+    "label": "Sort by field",
+    "description": "Sort lines by the value in a specific column.",
+    "blocks": ["bash_sort_key"],
+    "challenge": {
+      "task": "List the titles (column 2) of all books sorted from oldest to newest (sort by year, column 4). Skip the header.",
+      "expected": "Titus Andronicus\nDon Quixote\nPride and Prejudice\nBoyhood\nBabička\nA Little Princess\nR.U.R.\nOsudy dobrého vojáka Švejka za světové války\nKrakatit\nThe Bridge of San Luis Rey\nVálka s mloky\nThe Hobbit\nTerre des hommes\nAnimal Farm\nCatch-22\nThe Master and Margarita\nThe Law of Success\nNa západ od Stínadel\nSlaughterhouse-Five\nDívka s dračím tetováním\n",
+      "requires": ["bash_sort_key"]
+    }
+  },
+  {
+    "id": 6,
+    "label": "Count categories",
+    "description": "Count how many times each value appears with uniq -c.",
+    "blocks": ["bash_sort", "bash_uniq_c"],
+    "challenge": {
+      "task": "Count the number of books in each genre. Print genres sorted alphabetically with their counts.",
+      "expected": "      1 Adventure\n      1 Biography & Autobiography\n      1 Crime\n      3 Drama\n      2 Fantasy\n      3 Fiction\n      1 Historical Fiction\n      2 Humor\n      1 Romance\n      4 Science Fiction\n      1 Self-Help\n",
+      "requires": ["bash_sort", "bash_uniq_c"]
+    }
+  }
+]

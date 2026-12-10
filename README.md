@@ -3,6 +3,11 @@ programming UI for use in education.
 
 **Live app:** https://mkorvas.github.io/edu-blocks/
 
+**Lessons:**
+- [Bash 101](https://mkorvas.github.io/edu-blocks/) — default lesson (Hello world → functions)
+- [Loops and shapes](https://mkorvas.github.io/edu-blocks/?levels=loops-and-shapes.json) — loops and conditionals with ASCII art
+- [CSV data](https://mkorvas.github.io/edu-blocks/?levels=csv-data.json) — data analysis with cut, sort, uniq
+
 To launch the backend REPL:
 ```
 clj -M:backend

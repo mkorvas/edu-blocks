@@ -187,8 +187,8 @@
             reverse? (:REVERSE (:args cmd))]
         (str "sortKey(" (emit (:DELIM (:args cmd))) ", Number("
              (emit (:N (:args cmd))) "), "
-             (if (= "TRUE" numeric?) "true" "false") ", "
-             (if (= "TRUE" reverse?) "true" "false") ", " source ")"))
+             (if numeric? "true" "false") ", "
+             (if reverse? "true" "false") ", " source ")"))
       "bash_uniq_c"
       (str "uniqC(" source ")")
       (emit cmd))))

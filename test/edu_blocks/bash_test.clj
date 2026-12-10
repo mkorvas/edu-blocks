@@ -35,7 +35,19 @@
     (is (= "tail -n 2" (bash/emit (h/tail* (n 2) nil))))
     (is (= "wc -l" (bash/emit (h/wc-l nil))))
     (is (= "LC_ALL=C sort" (bash/emit (h/sort* nil))))
-    (is (= "uniq" (bash/emit (h/uniq* nil))))))
+    (is (= "uniq" (bash/emit (h/uniq* nil)))))
+  (testing "sort-key flags"
+    (is (= "LC_ALL=C sort -t \",\" -k2,2n"
+           (bash/emit (h/sort-key* (s ",") (n 2) true false nil))))
+    (is (= "LC_ALL=C sort -t \",\" -k2,2"
+           (bash/emit (h/sort-key* (s ",") (n 2) false false nil)))
+        "no n suffix when numeric? is false")
+    (is (= "LC_ALL=C sort -t \",\" -k2,2n -r"
+           (bash/emit (h/sort-key* (s ",") (n 2) true true nil)))
+        "reverse appends -r")
+    (is (= "LC_ALL=C sort -t \",\" -k3,3n \"books.csv\""
+           (bash/emit (h/sort-key* (s ",") (n 3) true false (s "books.csv"))))
+        "file argument is appended")))
 
 (deftest substitution
   (is (= "$(seq 3)" (bash/emit (h/subst (h/run (h/seq* (n 1) (n 3)))))))

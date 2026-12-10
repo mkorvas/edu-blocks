@@ -34,7 +34,16 @@
     (is (= "uniq(cat(\"notes.txt\"))" (js/emit (h/uniq* (s "notes.txt"))))))
   (testing "outside a pipe, an empty FILE socket reads the empty string"
     (is (= "head(Number(2), \"\")" (js/emit (h/head* (n 2) nil))))
-    (is (= "sort(\"\")" (js/emit (h/sort* nil))))))
+    (is (= "sort(\"\")" (js/emit (h/sort* nil)))))
+  (testing "sort-key flags are forwarded as booleans"
+    (is (= "sortKey(\",\", Number(2), true, false, \"\")"
+           (js/emit (h/sort-key* (s ",") (n 2) true false nil))))
+    (is (= "sortKey(\",\", Number(2), false, false, \"\")"
+           (js/emit (h/sort-key* (s ",") (n 2) false false nil)))
+        "numeric? false passes false")
+    (is (= "sortKey(\",\", Number(2), true, true, \"\")"
+           (js/emit (h/sort-key* (s ",") (n 2) true true nil)))
+        "reverse? true passes true")))
 
 (deftest substitution
   (is (= (str "capture(function () {\n"

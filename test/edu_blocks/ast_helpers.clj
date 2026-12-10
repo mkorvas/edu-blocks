@@ -27,6 +27,8 @@
 (defn wc-l [file] {:type "bash_wc_l" :args {:FILE file}})
 (defn sort* [file] {:type "bash_sort" :args {:FILE file}})
 (defn uniq* [file] {:type "bash_uniq" :args {:FILE file}})
+(defn sort-key* [delim n numeric? reverse? file]
+  {:type "bash_sort_key" :args {:DELIM delim :N n :NUMERIC numeric? :REVERSE reverse? :FILE file}})
 
 (defn for* [var list & body]
   {:type "bash_for" :args {:VAR var :LIST list :BODY (vec body)}})

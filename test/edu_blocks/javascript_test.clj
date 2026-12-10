@@ -48,12 +48,10 @@
 
 (deftest pipelines
   (testing "a single-stage pipeline writes the command's output"
-    (is (= (str "var __args = [];\n"
-                "process.stdout.write((String(\"hi\") + \"\\n\"));")
+    (is (= "process.stdout.write((String(\"hi\") + \"\\n\"));"
            (js/emit (h/script (h/run (h/echo (s "hi"))))))))
   (testing "a multi-stage pipeline threads __stdin through the stages"
-    (is (= (str "var __args = [];\n"
-                "process.stdout.write((function () {\n"
+    (is (= (str "process.stdout.write((function () {\n"
                 "  var __stdin = \"\";\n"
                 "  __stdin = cat(\"notes.txt\");\n"
                 "  __stdin = grep(\"milk\", __stdin);\n"

@@ -44,15 +44,15 @@
           (let [{:keys [bash js]} (hu/run-both solution)]
             (is (= (:expected challenge) bash))
             (is (= bash js))
-            (is (= :passed (levels/check-challenge challenge solution js)))))))))
+            (is (= :passed (levels/check-challenge challenge solution [js])))))))))
 
 (deftest check-challenge-verdicts
   (let [challenge (:challenge (levels/level 2))]
     (testing "wrong output loses regardless of blocks used"
       (is (= :wrong-output
-             (levels/check-challenge challenge (solutions 2) "nope"))))
+             (levels/check-challenge challenge (solutions 2) ["nope"]))))
     (testing "right output without the level's blocks is called out"
       (is (= :missing-blocks
              (levels/check-challenge challenge
                                      (h/script (h/run (h/echo (s "Bob"))))
-                                     "Bob\n"))))))
+                                     ["Bob\n"]))))))

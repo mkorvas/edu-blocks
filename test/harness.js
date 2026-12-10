@@ -95,9 +95,10 @@ const capture = (f) => {
 };
 
 const code = fs.readFileSync(process.argv[2], 'utf8');
+const scriptArgs = process.argv.slice(3).map(String);
 new Function('console', 'process', 'cat', 'head', 'tail', 'grep',
-             'wcl', 'sort', 'uniq', 'seq', 'capture',
+             'wcl', 'sort', 'uniq', 'seq', 'capture', '__args',
              'cut', 'tailFrom', 'grepV', 'sortKey', 'uniqC', code)(
   sandboxConsole, sandboxProcess, cat, head, tail, grep, wcl, sort, uniq, seq, capture,
-  cut, tailFrom, grepV, sortKey, uniqC);
+  scriptArgs, cut, tailFrom, grepV, sortKey, uniqC);
 process.stdout.write(bufs[0]);

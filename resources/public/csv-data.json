@@ -25,7 +25,7 @@
   {
     "id": 3,
     "label": "Extract a column",
-    "description": "Use cut to pull out a single pipe-delimited field.",
+    "description": "Use cut to pull out a single comma-delimited field.",
     "blocks": ["bash_cut"],
     "challenge": {
       "task": "Print just the titles (column 2) of all books, without the header.",

@@ -137,11 +137,11 @@
                 :inputs {:PATTERN {:shadow {:type "bash_string" :fields {:TEXT "header"}}}}}
                {:kind   "block"
                 :type   "bash_cut"
-                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT "|"}}}
+                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT ","}}}
                          :N     {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
                {:kind   "block"
                 :type   "bash_sort_key"
-                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT "|"}}}
+                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT ","}}}
                          :N     {:shadow {:type "bash_number" :fields {:NUM 1}}}}}
                {:kind "block" :type "bash_uniq_c"}]}
    {:name "Pipelines" :colour 180

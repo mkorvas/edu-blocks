@@ -144,7 +144,7 @@
         cut       (fn [delim n text] (fs/cut-text delim n text))
         tail-from (fn [n text] (fs/tail-from-text n text))
         grep-v    (fn [pattern text] (fs/grep-v-text pattern text))
-        sort-key  (fn [delim n reverse? text] (fs/sort-key-text delim n reverse? text))
+        sort-key  (fn [delim n numeric? reverse? text] (fs/sort-key-text delim n numeric? reverse? text))
         uniq-c    (fn [text] (fs/uniq-c-text text))
         capture   (fn [f]
                     (swap! bufs conj "")

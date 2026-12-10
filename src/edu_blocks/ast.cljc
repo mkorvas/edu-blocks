@@ -39,7 +39,7 @@
    "bash_cut"         {:inputs [:DELIM :N :FILE]}
    "bash_tail_from"   {:inputs [:N :FILE]}
    "bash_grep_v"      {:inputs [:PATTERN :FILE]}
-   "bash_sort_key"    {:fields [:DIR] :inputs [:DELIM :N :FILE]}
+   "bash_sort_key"    {:fields [:NUMERIC :REVERSE] :inputs [:DELIM :N :FILE]}
    "bash_uniq_c"      {:inputs [:FILE]}})
 
 (declare bky-block->ast)

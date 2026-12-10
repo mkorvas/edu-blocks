@@ -183,10 +183,12 @@
       "bash_grep_v"
       (str "grepV(" (emit (:PATTERN (:args cmd))) ", " source ")")
       "bash_sort_key"
-      (let [dir (:DIR (:args cmd))]
+      (let [numeric? (:NUMERIC (:args cmd))
+            reverse? (:REVERSE (:args cmd))]
         (str "sortKey(" (emit (:DELIM (:args cmd))) ", Number("
              (emit (:N (:args cmd))) "), "
-             (if (= "DESC" dir) "true" "false") ", " source ")"))
+             (if (= "TRUE" numeric?) "true" "false") ", "
+             (if (= "TRUE" reverse?) "true" "false") ", " source ")"))
       "bash_uniq_c"
       (str "uniqC(" source ")")
       (emit cmd))))

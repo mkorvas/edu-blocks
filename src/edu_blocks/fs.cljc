@@ -100,13 +100,15 @@
   (lines->text (remove #(re-find (re-pattern pattern) %)
                        (str/split-lines text))))
 
-(defn sort-key-text [delim n reverse? text]
+(defn sort-key-text [delim n numeric? reverse? text]
   (if (= text "") ""
     (let [parse-num #?(:clj  #(try (Double/parseDouble %)
                                    (catch Exception _ 0.0))
                        :cljs #(let [v (js/parseFloat %)]
                                 (if (js/isNaN v) 0 v)))
-          key-fn    #(-> (split-delimited % delim) (nth (dec n) "") parse-num)
+          key-fn    (if numeric?
+                      #(-> (split-delimited % delim) (nth (dec n) "") parse-num)
+                      #(-> (split-delimited % delim) (nth (dec n) "")))
           sorted    (sort-by key-fn (str/split-lines text))]
       (lines->text (if reverse? (reverse sorted) sorted)))))
 

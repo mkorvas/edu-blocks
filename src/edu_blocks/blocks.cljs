@@ -263,12 +263,15 @@
      :tooltip      "Prints the lines that do NOT match the pattern."
      :colour       210}
     {:type         "bash_sort_key"
-     :message0     "sort -t %1 -k %2 %3 %4"
+     :message0     "sort -t %1 -k %2  numeric? %3  reverse? %4  %5"
      :args0        [{:type "input_value" :name "DELIM" :check "String"}
                     {:type "input_value" :name "N" :check "Number"}
-                    {:type    "field_dropdown"
-                     :name    "DIR"
-                     :options [["↑" "ASC"] ["↓" "DESC"]]}
+                    {:type    "field_checkbox"
+                     :name    "NUMERIC"
+                     :checked true}
+                    {:type    "field_checkbox"
+                     :name    "REVERSE"
+                     :checked false}
                     {:type "input_value" :name "FILE" :check "String"}]
      :inputsInline true
      :output       "Command"

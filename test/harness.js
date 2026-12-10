@@ -57,14 +57,23 @@ function grepV(pattern, text) {
   const re = new RegExp(pattern);
   return linesToText(splitLines(text).filter(l => !re.test(l)));
 }
-function sortKey(delim, n, reverse, text) {
+function sortKey(delim, n, numeric, reverse, text) {
   if (text === '') return '';
   const lines = splitLines(text);
-  lines.sort((a, b) => {
-    const va = parseFloat(a.split(delim)[n - 1] ?? '') || 0;
-    const vb = parseFloat(b.split(delim)[n - 1] ?? '') || 0;
-    return reverse ? vb - va : va - vb;
-  });
+  if (numeric) {
+    lines.sort((a, b) => {
+      const va = parseFloat(a.split(delim)[n - 1] ?? '') || 0;
+      const vb = parseFloat(b.split(delim)[n - 1] ?? '') || 0;
+      return reverse ? vb - va : va - vb;
+    });
+  } else {
+    lines.sort((a, b) => {
+      const va = a.split(delim)[n - 1] ?? '';
+      const vb = b.split(delim)[n - 1] ?? '';
+      const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+      return reverse ? -cmp : cmp;
+    });
+  }
   return linesToText(lines);
 }
 function uniqC(text) {

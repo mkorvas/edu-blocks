@@ -198,11 +198,12 @@
        (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
 
 (defmethod emit "bash_sort_key" [{:keys [args]}]
-  (let [n   (emit (:N args))
-        dir (:DIR args)]
+  (let [n        (emit (:N args))
+        numeric? (:NUMERIC args)
+        reverse? (:REVERSE args)]
     (str "LC_ALL=C sort -t " (emit (:DELIM args))
-         " -k" n "," n "n"
-         (when (= "DESC" dir) " -r")
+         " -k" n "," n (when (= "TRUE" numeric?) "n")
+         (when (= "TRUE" reverse?) " -r")
          (when (some? (:FILE args)) (str " " (emit (:FILE args)))))))
 
 (defmethod emit "bash_uniq_c" [{:keys [args]}]

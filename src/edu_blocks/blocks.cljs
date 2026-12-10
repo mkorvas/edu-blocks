@@ -96,7 +96,7 @@
      :tooltip      "Prints the first N lines of a file."
      :colour       210}
     {:type         "bash_grep"
-     :message0     "grep %1 %2"
+     :message0     "grep -E %1 %2"
      :args0        [{:type "input_value" :name "PATTERN" :check "String"}
                     {:type "input_value" :name "FILE" :check "String"}]
      :inputsInline true
@@ -255,7 +255,7 @@
      :tooltip      "Prints all lines starting from line N (skips the first N-1 lines)."
      :colour       210}
     {:type         "bash_grep_v"
-     :message0     "grep -v %1 %2"
+     :message0     "grep -Ev %1 %2"
      :args0        [{:type "input_value" :name "PATTERN" :check "String"}
                     {:type "input_value" :name "FILE" :check "String"}]
      :inputsInline true

@@ -31,7 +31,7 @@
   (is (= "uniq \"notes.txt\"" (bash/emit (h/uniq* (s "notes.txt")))))
   (testing "an empty FILE socket reads stdin"
     (is (= "head -n 2" (bash/emit (h/head* (n 2) nil))))
-    (is (= "grep \"milk\"" (bash/emit (h/grep* (s "milk") nil))))
+    (is (= "grep -E \"milk\"" (bash/emit (h/grep* (s "milk") nil))))
     (is (= "tail -n 2" (bash/emit (h/tail* (n 2) nil))))
     (is (= "wc -l" (bash/emit (h/wc-l nil))))
     (is (= "LC_ALL=C sort" (bash/emit (h/sort* nil))))
@@ -42,12 +42,12 @@
   (is (= "\"$(echo \"hi\")\""
          (bash/emit (h/subst-str (h/run (h/echo (s "hi")))))))
   (testing "a pipeline inside a substitution"
-    (is (= "$(cat \"notes.txt\" | grep \"milk\")"
+    (is (= "$(cat \"notes.txt\" | grep -E \"milk\")"
            (bash/emit (h/subst (h/run (h/cat* (s "notes.txt")))
                                (h/pipe (h/grep* (s "milk") nil))))))))
 
 (deftest pipelines
-  (is (= "#!/bin/bash\ncat \"notes.txt\" | grep \"milk\" | head -n 1"
+  (is (= "#!/bin/bash\ncat \"notes.txt\" | grep -E \"milk\" | head -n 1"
          (bash/emit (h/script (h/run (h/cat* (s "notes.txt")))
                               (h/pipe (h/grep* (s "milk") nil))
                               (h/pipe (h/head* (n 1) nil))))))

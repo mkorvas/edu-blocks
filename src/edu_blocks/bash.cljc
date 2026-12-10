@@ -88,7 +88,7 @@
        (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
 
 (defmethod emit "bash_grep" [{:keys [args]}]
-  (str "grep " (emit (:PATTERN args))
+  (str "grep -E " (emit (:PATTERN args))
        (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
 
 (defmethod emit "bash_tail" [{:keys [args]}]
@@ -194,7 +194,7 @@
        (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
 
 (defmethod emit "bash_grep_v" [{:keys [args]}]
-  (str "grep -v " (emit (:PATTERN args))
+  (str "grep -Ev " (emit (:PATTERN args))
        (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
 
 (defmethod emit "bash_sort_key" [{:keys [args]}]

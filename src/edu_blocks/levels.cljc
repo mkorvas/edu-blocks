@@ -115,7 +115,8 @@
                                          :fields {:TEXT "/home/alice/notes.txt"}}}}}
                {:kind   "block"
                 :type   "bash_head"
-                :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
+                :inputs {:N    {:shadow {:type "bash_number" :fields {:NUM 2}}}
+                         :FILE {:shadow {:type "bash_string" :fields {:TEXT "/home/alice/notes.txt"}}}}}
                {:kind   "block"
                 :type   "bash_tail"
                 :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}

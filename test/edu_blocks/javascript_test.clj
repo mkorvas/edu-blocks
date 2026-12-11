@@ -25,6 +25,8 @@
   (testing "standalone reads the empty string"
     (is (= "head(Number(2), \"\")" (js/emit (h/head* (n 2)))))
     (is (= "sort(\"\")" (js/emit (h/sort*)))))
+  (testing "head with a file reads the file"
+    (is (= "head(Number(2), cat(\"notes.txt\"))" (js/emit (h/head* (n 2) (s "notes.txt"))))))
   (testing "sort-key flags are forwarded as booleans"
     (is (= "sortKey(\",\", Number(2), true, false, \"\")"
            (js/emit (h/sort-key* (s ",") (n 2) true false))))

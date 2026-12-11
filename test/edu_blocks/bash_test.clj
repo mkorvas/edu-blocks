@@ -23,6 +23,7 @@
   (is (= "seq 2 5" (bash/emit (h/seq* (n 2) (n 5)))))
   (is (= "cat \"notes.txt\"" (bash/emit (h/cat* (s "notes.txt")))))
   (is (= "head -n 2" (bash/emit (h/head* (n 2)))))
+  (is (= "head -n 2 \"notes.txt\"" (bash/emit (h/head* (n 2) (s "notes.txt")))))
   (is (= "grep -E \"milk\"" (bash/emit (h/grep* (s "milk")))))
   (is (= "tail -n 2" (bash/emit (h/tail* (n 2)))))
   (is (= "wc -l" (bash/emit (h/wc-l)))

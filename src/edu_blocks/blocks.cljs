@@ -88,11 +88,12 @@
      :tooltip      "Prints the contents of a file."
      :colour       210}
     {:type         "bash_head"
-     :message0     "head -n %1"
-     :args0        [{:type "input_value" :name "N" :check ["Number" "String"]}]
+     :message0     "head -n %1 %2"
+     :args0        [{:type "input_value" :name "N" :check ["Number" "String"]}
+                    {:type "input_value" :name "FILE" :check "String"}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Prints the first N lines of its input."
+     :tooltip      "Prints the first N lines of a file, or of its piped input if no file is given."
      :colour       210}
     {:type         "bash_grep"
      :message0     "grep -E %1"

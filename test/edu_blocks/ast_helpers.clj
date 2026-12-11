@@ -21,7 +21,9 @@
 
 (defn seq* [from to] {:type "bash_seq" :args {:FROM from :TO to}})
 (defn cat* [file] {:type "bash_cat" :args {:FILE file}})
-(defn head* [n] {:type "bash_head" :args {:N n}})
+(defn head*
+  ([n] (head* n nil))
+  ([n file] {:type "bash_head" :args {:N n :FILE file}}))
 (defn grep* [pattern] {:type "bash_grep" :args {:PATTERN pattern}})
 (defn tail* [n] {:type "bash_tail" :args {:N n}})
 (defn wc-l [] {:type "bash_wc_l" :args {}})

@@ -84,7 +84,8 @@
   (str "cat " (emit (:FILE args))))
 
 (defmethod emit "bash_head" [{:keys [args]}]
-  (str "head -n " (emit (:N args))))
+  (str "head -n " (emit (:N args))
+       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
 
 (defmethod emit "bash_grep" [{:keys [args]}]
   (str "grep -E " (emit (:PATTERN args))))

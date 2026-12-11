@@ -18,7 +18,7 @@
    "bash_subst_str" {:stmts [:CMD]}
    "bash_seq"       {:inputs [:FROM :TO]}
    "bash_cat"       {:inputs [:FILE]}
-   "bash_head"      {:inputs [:N]}
+   "bash_head"      {:inputs [:N :FILE]}
    "bash_tail"      {:inputs [:N]}
    "bash_grep"      {:inputs [:PATTERN]}
    "bash_wc_l"      {}

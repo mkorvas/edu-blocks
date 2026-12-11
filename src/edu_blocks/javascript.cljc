@@ -155,7 +155,11 @@
   (let [source (or stdin "\"\"")]
     (case (:type cmd)
       "bash_head"
-      (str "head(Number(" (emit (:N (:args cmd))) "), " source ")")
+      (let [file (:FILE (:args cmd))
+            src  (cond (some? file) (str "cat(" (emit file) ")")
+                       (some? stdin) stdin
+                       :else "\"\"")]
+        (str "head(Number(" (emit (:N (:args cmd))) "), " src ")"))
       "bash_tail"
       (str "tail(Number(" (emit (:N (:args cmd))) "), " source ")")
       "bash_grep"

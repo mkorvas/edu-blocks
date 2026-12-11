@@ -57,6 +57,10 @@
       (.addChangeListener ws #(when (= (.-type %) (.-BLOCK_DELETE (.-Events b)))
                                 (js/setTimeout (fn [] (b-dyna/finalizeConnections %)) 0)))
       (.addChangeListener ws (on-ws-change ws))
+      (let [block (.newBlock ws "bash_script")]
+        (.initSvg block)
+        (.render block)
+        (.setDeletable block false))
       (rf/dispatch [::ev/ws-created ws observer])
       (fn []
         (rf/dispatch [::ev/ws-disposed])

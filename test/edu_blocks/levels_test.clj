@@ -11,6 +11,10 @@
 (def ^:private custom-lesson-only
   #{"bash_cut" "bash_tail_from" "bash_grep_v" "bash_sort_key" "bash_uniq_c"})
 
+;; Blocks that are pre-placed on the workspace rather than offered in the toolbox.
+(def ^:private pre-placed
+  #{"bash_script"})
+
 (deftest levels-are-consistent
   (testing "every level block type has an AST definition"
     (is (empty? (remove ast/block-defs all-level-blocks))))
@@ -24,8 +28,8 @@
   (testing "every toolbox block (incl. nested and shadows) is unlocked at the max level"
     (is (set/subset? (levels/block-types levels/toolbox)
                      (levels/unlocked-blocks levels/max-level))))
-  (testing "every defined block type appears in the toolbox"
-    (is (empty? (remove (into (levels/block-types levels/toolbox) custom-lesson-only)
+  (testing "every defined block type appears in the toolbox or is pre-placed"
+    (is (empty? (remove (set/union (levels/block-types levels/toolbox) custom-lesson-only pre-placed)
                         (keys ast/block-defs))))))
 
 (deftest each-level-enlarges-the-toolbox

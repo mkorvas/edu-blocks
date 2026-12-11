@@ -87,8 +87,7 @@
 
 (def ^:private categories
   [{:name "Basics" :colour 180
-    :contents [{:kind "block" :type "bash_script"}
-               {:kind "block" :type "bash_string"}
+    :contents [{:kind "block" :type "bash_string"}
                {:kind   "block"
                 :type   "bash_run"
                 :inputs {:CMD {:block {:type   "bash_echo"

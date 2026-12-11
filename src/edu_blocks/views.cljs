@@ -60,7 +60,9 @@
       (let [block (.newBlock ws "bash_script")]
         (.initSvg block)
         (.render block)
-        (.setDeletable block false))
+        (.setDeletable block false)
+        ;; Position just past the flyout (≈250 px wide) with a small margin.
+        (.moveBy block 270 20))
       (rf/dispatch [::ev/ws-created ws observer])
       (fn []
         (rf/dispatch [::ev/ws-disposed])

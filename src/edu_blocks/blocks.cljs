@@ -88,47 +88,38 @@
      :tooltip      "Prints the contents of a file."
      :colour       210}
     {:type         "bash_head"
-     :message0     "head -n %1 %2"
-     :args0        [{:type "input_value" :name "N" :check ["Number" "String"]}
-                    {:type "input_value" :name "FILE" :check "String"}]
+     :message0     "head -n %1"
+     :args0        [{:type "input_value" :name "N" :check ["Number" "String"]}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Prints the first N lines of a file."
+     :tooltip      "Prints the first N lines of its input."
      :colour       210}
     {:type         "bash_grep"
-     :message0     "grep -E %1 %2"
-     :args0        [{:type "input_value" :name "PATTERN" :check "String"}
-                    {:type "input_value" :name "FILE" :check "String"}]
+     :message0     "grep -E %1"
+     :args0        [{:type "input_value" :name "PATTERN" :check "String"}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Prints the lines of a file matching a pattern."
+     :tooltip      "Prints the input lines matching a pattern."
      :colour       210}
     {:type         "bash_tail"
-     :message0     "tail -n %1 %2"
-     :args0        [{:type "input_value" :name "N" :check ["Number" "String"]}
-                    {:type "input_value" :name "FILE" :check "String"}]
+     :message0     "tail -n %1"
+     :args0        [{:type "input_value" :name "N" :check ["Number" "String"]}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Prints the last N lines of a file."
+     :tooltip      "Prints the last N lines of its input."
      :colour       210}
     {:type         "bash_wc_l"
-     :message0     "wc -l %1"
-     :args0        [{:type "input_value" :name "FILE" :check "String"}]
-     :inputsInline true
+     :message0     "wc -l"
      :output       "Command"
-     :tooltip      "Counts the lines of a file."
+     :tooltip      "Counts the lines of its input."
      :colour       210}
     {:type         "bash_sort"
-     :message0     "sort %1"
-     :args0        [{:type "input_value" :name "FILE" :check "String"}]
-     :inputsInline true
+     :message0     "sort"
      :output       "Command"
-     :tooltip      "Prints the lines of a file in order."
+     :tooltip      "Prints the input lines in order."
      :colour       210}
     {:type         "bash_uniq"
-     :message0     "uniq %1"
-     :args0        [{:type "input_value" :name "FILE" :check "String"}]
-     :inputsInline true
+     :message0     "uniq"
      :output       "Command"
      :tooltip      "Removes repeated neighboring lines; sort first to remove all duplicates."
      :colour       210}
@@ -238,32 +229,29 @@
      :tooltip      "Compares the two values as numbers."
      :colour       230}
     {:type         "bash_cut"
-     :message0     "cut -d %1 -f %2 %3"
+     :message0     "cut -d %1 -f %2"
      :args0        [{:type "input_value" :name "DELIM" :check "String"}
-                    {:type "input_value" :name "N" :check "Number"}
-                    {:type "input_value" :name "FILE" :check "String"}]
+                    {:type "input_value" :name "N" :check "Number"}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Extracts column N from text, using DELIM as the separator."
+     :tooltip      "Extracts column N from its input, using DELIM as the separator."
      :colour       210}
     {:type         "bash_tail_from"
-     :message0     "tail -n +%1 %2"
-     :args0        [{:type "input_value" :name "N" :check "Number"}
-                    {:type "input_value" :name "FILE" :check "String"}]
+     :message0     "tail -n +%1"
+     :args0        [{:type "input_value" :name "N" :check "Number"}]
      :inputsInline true
      :output       "Command"
      :tooltip      "Prints all lines starting from line N (skips the first N-1 lines)."
      :colour       210}
     {:type         "bash_grep_v"
-     :message0     "grep -Ev %1 %2"
-     :args0        [{:type "input_value" :name "PATTERN" :check "String"}
-                    {:type "input_value" :name "FILE" :check "String"}]
+     :message0     "grep -Ev %1"
+     :args0        [{:type "input_value" :name "PATTERN" :check "String"}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Prints the lines that do NOT match the pattern."
+     :tooltip      "Prints the input lines that do NOT match the pattern."
      :colour       210}
     {:type         "bash_sort_key"
-     :message0     "sort -t %1 -k %2  numeric? %3  reverse? %4  %5"
+     :message0     "sort -t %1 -k %2  numeric? %3  reverse? %4"
      :args0        [{:type "input_value" :name "DELIM" :check "String"}
                     {:type "input_value" :name "N" :check "Number"}
                     {:type    "field_checkbox"
@@ -271,16 +259,13 @@
                      :checked true}
                     {:type    "field_checkbox"
                      :name    "REVERSE"
-                     :checked false}
-                    {:type "input_value" :name "FILE" :check "String"}]
+                     :checked false}]
      :inputsInline true
      :output       "Command"
-     :tooltip      "Sorts lines by the Nth field (delimiter-separated), numerically."
+     :tooltip      "Sorts input lines by the Nth field (delimiter-separated), numerically."
      :colour       210}
     {:type         "bash_uniq_c"
-     :message0     "uniq -c %1"
-     :args0        [{:type "input_value" :name "FILE" :check "String"}]
-     :inputsInline true
+     :message0     "uniq -c"
      :output       "Command"
      :tooltip      "Counts adjacent repeated lines; sort first to count all occurrences."
      :colour       210}]))

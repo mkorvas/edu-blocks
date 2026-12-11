@@ -22,32 +22,23 @@
       "seq from 1 omits the start")
   (is (= "seq 2 5" (bash/emit (h/seq* (n 2) (n 5)))))
   (is (= "cat \"notes.txt\"" (bash/emit (h/cat* (s "notes.txt")))))
-  (is (= "head -n 2 \"notes.txt\"" (bash/emit (h/head* (n 2) (s "notes.txt")))))
-  (is (= "tail -n 2 \"notes.txt\"" (bash/emit (h/tail* (n 2) (s "notes.txt")))))
-  (is (= "wc -l < \"notes.txt\"" (bash/emit (h/wc-l (s "notes.txt"))))
-      "wc reads a redirect so the file name is not printed")
-  (is (= "LC_ALL=C sort \"notes.txt\"" (bash/emit (h/sort* (s "notes.txt"))))
+  (is (= "head -n 2" (bash/emit (h/head* (n 2)))))
+  (is (= "grep -E \"milk\"" (bash/emit (h/grep* (s "milk")))))
+  (is (= "tail -n 2" (bash/emit (h/tail* (n 2)))))
+  (is (= "wc -l" (bash/emit (h/wc-l)))
+      "wc reads stdin")
+  (is (= "LC_ALL=C sort" (bash/emit (h/sort*)))
       "sort is pinned to byte order")
-  (is (= "uniq \"notes.txt\"" (bash/emit (h/uniq* (s "notes.txt")))))
-  (testing "an empty FILE socket reads stdin"
-    (is (= "head -n 2" (bash/emit (h/head* (n 2) nil))))
-    (is (= "grep -E \"milk\"" (bash/emit (h/grep* (s "milk") nil))))
-    (is (= "tail -n 2" (bash/emit (h/tail* (n 2) nil))))
-    (is (= "wc -l" (bash/emit (h/wc-l nil))))
-    (is (= "LC_ALL=C sort" (bash/emit (h/sort* nil))))
-    (is (= "uniq" (bash/emit (h/uniq* nil)))))
+  (is (= "uniq" (bash/emit (h/uniq*))))
   (testing "sort-key flags"
     (is (= "LC_ALL=C sort -t \",\" -k2,2n"
-           (bash/emit (h/sort-key* (s ",") (n 2) true false nil))))
+           (bash/emit (h/sort-key* (s ",") (n 2) true false))))
     (is (= "LC_ALL=C sort -t \",\" -k2,2"
-           (bash/emit (h/sort-key* (s ",") (n 2) false false nil)))
+           (bash/emit (h/sort-key* (s ",") (n 2) false false)))
         "no n suffix when numeric? is false")
     (is (= "LC_ALL=C sort -t \",\" -k2,2n -r"
-           (bash/emit (h/sort-key* (s ",") (n 2) true true nil)))
-        "reverse appends -r")
-    (is (= "LC_ALL=C sort -t \",\" -k3,3n \"books.csv\""
-           (bash/emit (h/sort-key* (s ",") (n 3) true false (s "books.csv"))))
-        "file argument is appended")))
+           (bash/emit (h/sort-key* (s ",") (n 2) true true)))
+        "reverse appends -r")))
 
 (deftest substitution
   (is (= "$(seq 3)" (bash/emit (h/subst (h/run (h/seq* (n 1) (n 3)))))))
@@ -56,13 +47,13 @@
   (testing "a pipeline inside a substitution"
     (is (= "$(cat \"notes.txt\" | grep -E \"milk\")"
            (bash/emit (h/subst (h/run (h/cat* (s "notes.txt")))
-                               (h/pipe (h/grep* (s "milk") nil))))))))
+                               (h/pipe (h/grep* (s "milk")))))))))
 
 (deftest pipelines
   (is (= "#!/bin/bash\ncat \"notes.txt\" | grep -E \"milk\" | head -n 1"
          (bash/emit (h/script (h/run (h/cat* (s "notes.txt")))
-                              (h/pipe (h/grep* (s "milk") nil))
-                              (h/pipe (h/head* (n 1) nil))))))
+                              (h/pipe (h/grep* (s "milk")))
+                              (h/pipe (h/head* (n 1)))))))
   (testing "consecutive runs stay separate statements"
     (is (= "#!/bin/bash\necho \"a\"\necho \"b\""
            (bash/emit (h/script (h/run (h/echo (s "a")))

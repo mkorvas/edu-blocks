@@ -111,14 +111,6 @@
 (defmethod emit "bash_seq" [{:keys [args]}]
   (str "seq(Number(" (emit (:FROM args)) "), Number(" (emit (:TO args)) "))"))
 
-;; The filter commands take text (not a path); cat wraps a file path
-;; into text, and inside a pipe an empty FILE reads from the previous
-;; stage's stdout.
-(defn- file-source [file stdin]
-  (cond
-    (some? file) (str "cat(" (emit file) ")")
-    (some? stdin) stdin
-    :else "\"\""))
 
 (defmethod emit "bash_cat" [{:keys [args]}]
   (str "cat(" (emit (:FILE args)) ")"))
@@ -158,10 +150,9 @@
 
 (defn- emit-stage
   "Emits a Command in a (possibly pipe-) context; when stdin is a JS
-   expression (variable name), the filter commands read from it if
-   FILE is empty."
+   expression (variable name), the filter commands read from it."
   [cmd stdin]
-  (let [source (file-source (:FILE (:args cmd)) stdin)]
+  (let [source (or stdin "\"\"")]
     (case (:type cmd)
       "bash_head"
       (str "head(Number(" (emit (:N (:args cmd))) "), " source ")")

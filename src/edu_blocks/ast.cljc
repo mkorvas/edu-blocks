@@ -18,12 +18,12 @@
    "bash_subst_str" {:stmts [:CMD]}
    "bash_seq"       {:inputs [:FROM :TO]}
    "bash_cat"       {:inputs [:FILE]}
-   "bash_head"      {:inputs [:N :FILE]}
-   "bash_tail"      {:inputs [:N :FILE]}
-   "bash_grep"      {:inputs [:PATTERN :FILE]}
-   "bash_wc_l"      {:inputs [:FILE]}
-   "bash_sort"      {:inputs [:FILE]}
-   "bash_uniq"      {:inputs [:FILE]}
+   "bash_head"      {:inputs [:N]}
+   "bash_tail"      {:inputs [:N]}
+   "bash_grep"      {:inputs [:PATTERN]}
+   "bash_wc_l"      {}
+   "bash_sort"      {}
+   "bash_uniq"      {}
    "bash_run"       {:inputs [:CMD]}
    "bash_pipe"      {:inputs [:CMD]}
    "bash_if"          {:inputs [:COND] :stmts [:THEN]}
@@ -36,11 +36,11 @@
    "bash_func_call"   {:fields [:NAME] :inputs [:ARGS]}
    "bash_arg_list"    {:varargs [:ARGS]}
    "bash_arg_name"    {:fields [:NAME]}
-   "bash_cut"         {:inputs [:DELIM :N :FILE]}
-   "bash_tail_from"   {:inputs [:N :FILE]}
-   "bash_grep_v"      {:inputs [:PATTERN :FILE]}
-   "bash_sort_key"    {:fields [:NUMERIC :REVERSE] :inputs [:DELIM :N :FILE]}
-   "bash_uniq_c"      {:inputs [:FILE]}})
+   "bash_cut"         {:inputs [:DELIM :N]}
+   "bash_tail_from"   {:inputs [:N]}
+   "bash_grep_v"      {:inputs [:PATTERN]}
+   "bash_sort_key"    {:fields [:NUMERIC :REVERSE] :inputs [:DELIM :N]}
+   "bash_uniq_c"      {}})
 
 (declare bky-block->ast)
 

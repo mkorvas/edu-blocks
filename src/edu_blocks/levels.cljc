@@ -28,15 +28,15 @@
                 :expected "42\n"
                 :requires #{"bash_arith"}}}
    {:id 4 :label "Files"
-    :description "Look into files with cat, head, tail, grep and wc."
+    :description "Look into files with cat and pipe their output to head, tail, grep and wc."
     :blocks #{"bash_cat" "bash_head" "bash_tail" "bash_grep" "bash_wc_l"
-              "bash_seq"}
+              "bash_seq" "bash_pipe"}
     :challenge {:task     "Print the first 2 lines of /home/alice/notes.txt."
                 :expected "Remember to water the plants.\nBuy milk.\n"
                 :requires #{"bash_head"}}}
    {:id 5 :label "Pipelines"
-    :description "Send one command's output on to another; tidy lines with sort and uniq."
-    :blocks #{"bash_pipe" "bash_sort" "bash_uniq"}
+    :description "Tidy output with sort and uniq."
+    :blocks #{"bash_sort" "bash_uniq"}
     :challenge {:task     "Using a pipeline, print the lines of /home/alice/notes.txt in alphabetical order."
                 :expected "Buy milk.\nCall grandma.\nRemember to water the plants.\n"
                 :requires #{"bash_pipe" "bash_sort"}}}

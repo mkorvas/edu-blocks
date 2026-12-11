@@ -84,32 +84,26 @@
   (str "cat " (emit (:FILE args))))
 
 (defmethod emit "bash_head" [{:keys [args]}]
-  (str "head -n " (emit (:N args))
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+  (str "head -n " (emit (:N args))))
 
 (defmethod emit "bash_grep" [{:keys [args]}]
-  (str "grep -E " (emit (:PATTERN args))
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+  (str "grep -E " (emit (:PATTERN args))))
 
 (defmethod emit "bash_tail" [{:keys [args]}]
-  (str "tail -n " (emit (:N args))
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+  (str "tail -n " (emit (:N args))))
 
-;; Redirect the file into wc so it does not print the file name
-;; alongside the count.
-(defmethod emit "bash_wc_l" [{:keys [args]}]
-  (str "wc -l"
-       (when (some? (:FILE args)) (str " < " (emit (:FILE args))))))
+;; wc always reads stdin; without a file argument it does not print the
+;; file name alongside the count.
+(defmethod emit "bash_wc_l" [_]
+  "wc -l")
 
 ;; Pin the sort order to plain byte order; the default is
 ;; locale-dependent and would disagree with the JavaScript translation.
-(defmethod emit "bash_sort" [{:keys [args]}]
-  (str "LC_ALL=C sort"
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+(defmethod emit "bash_sort" [_]
+  "LC_ALL=C sort")
 
-(defmethod emit "bash_uniq" [{:keys [args]}]
-  (str "uniq"
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+(defmethod emit "bash_uniq" [_]
+  "uniq")
 
 (defmethod emit "bash_run" [{:keys [args]}]
   (emit (:CMD args)))
@@ -186,16 +180,13 @@
     (if (seq a) (str (:NAME args) " " a) (:NAME args))))
 
 (defmethod emit "bash_cut" [{:keys [args]}]
-  (str "cut -d " (emit (:DELIM args)) " -f " (emit (:N args))
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+  (str "cut -d " (emit (:DELIM args)) " -f " (emit (:N args))))
 
 (defmethod emit "bash_tail_from" [{:keys [args]}]
-  (str "tail -n +" (emit (:N args))
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+  (str "tail -n +" (emit (:N args))))
 
 (defmethod emit "bash_grep_v" [{:keys [args]}]
-  (str "grep -Ev " (emit (:PATTERN args))
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+  (str "grep -Ev " (emit (:PATTERN args))))
 
 (defmethod emit "bash_sort_key" [{:keys [args]}]
   (let [n        (emit (:N args))
@@ -203,12 +194,10 @@
         reverse? (:REVERSE args)]
     (str "LC_ALL=C sort -t " (emit (:DELIM args))
          " -k" n "," n (when numeric? "n")
-         (when reverse? " -r")
-         (when (some? (:FILE args)) (str " " (emit (:FILE args)))))))
+         (when reverse? " -r"))))
 
-(defmethod emit "bash_uniq_c" [{:keys [args]}]
-  (str "uniq -c"
-       (when (some? (:FILE args)) (str " " (emit (:FILE args))))))
+(defmethod emit "bash_uniq_c" [_]
+  "uniq -c")
 
 (defmethod emit :default [{:keys [type]}]
   (str "# unknown block: " type))

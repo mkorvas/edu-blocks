@@ -28,19 +28,20 @@
 
 (deftest pipeline
   (equivalent? (h/script (h/run (h/cat* (s "notes.txt")))
-                         (h/pipe (h/grep* (s "a") nil))
-                         (h/pipe (h/head* (n 2) nil)))
+                         (h/pipe (h/grep* (s "a")))
+                         (h/pipe (h/head* (n 2))))
                "Remember to water the plants.\nCall grandma.\n"))
 
 (deftest tail-of-file
-  (equivalent? (h/script (h/run (h/tail* (n 2) (s "notes.txt"))))
+  (equivalent? (h/script (h/run (h/cat* (s "notes.txt")))
+                         (h/pipe (h/tail* (n 2))))
                "Buy milk.\nCall grandma.\n"))
 
 (deftest sort-uniq-count-pipeline
   (equivalent? (h/script (h/run (h/cat* (s "notes.txt")))
-                         (h/pipe (h/sort* nil))
-                         (h/pipe (h/uniq* nil))
-                         (h/pipe (h/wc-l nil)))
+                         (h/pipe (h/sort*))
+                         (h/pipe (h/uniq*))
+                         (h/pipe (h/wc-l)))
                "3\n"))
 
 (deftest for-over-seq-with-arith
@@ -88,7 +89,7 @@
   (equivalent? (h/script (h/func-def "notes" nil
                                      (h/run (h/cat* (s "notes.txt"))))
                          (h/run (h/call "notes" nil))
-                         (h/pipe (h/grep* (s "milk") nil)))
+                         (h/pipe (h/grep* (s "milk"))))
                "Buy milk.\n"))
 
 ;;; Fuzzing
@@ -133,12 +134,12 @@
                                (gen/tuple gen-pos-num gen-pos-num))])
             stages (gen/vector
                     (gen/one-of
-                     [(gen/fmap #(h/pipe (h/head* % nil)) gen-pos-num)
-                      (gen/fmap #(h/pipe (h/tail* % nil)) gen-pos-num)
-                      (gen/fmap #(h/pipe (h/grep* (s %) nil)) gen-word)
-                      (gen/return (h/pipe (h/wc-l nil)))
-                      (gen/return (h/pipe (h/sort* nil)))
-                      (gen/return (h/pipe (h/uniq* nil)))])
+                     [(gen/fmap #(h/pipe (h/head* %)) gen-pos-num)
+                      (gen/fmap #(h/pipe (h/tail* %)) gen-pos-num)
+                      (gen/fmap #(h/pipe (h/grep* (s %))) gen-word)
+                      (gen/return (h/pipe (h/wc-l)))
+                      (gen/return (h/pipe (h/sort*)))
+                      (gen/return (h/pipe (h/uniq*)))])
                     0 2)]
     (into [source] stages)))
 

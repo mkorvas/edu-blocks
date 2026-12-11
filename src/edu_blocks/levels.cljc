@@ -88,10 +88,7 @@
 (def ^:private categories
   [{:name "Basics" :colour 180
     :contents [{:kind "block" :type "bash_script"}
-               {:kind "block" :type "bash_run"}
-               {:kind "block" :type "bash_echo"}
                {:kind "block" :type "bash_string"}
-               ;; run + echo, ready to print
                {:kind   "block"
                 :type   "bash_run"
                 :inputs {:CMD {:block {:type   "bash_echo"
@@ -110,41 +107,58 @@
                          :B {:shadow {:type "bash_number" :fields {:NUM 2}}}}}]}
    {:name "Commands" :colour 210
     :contents [{:kind   "block"
-                :type   "bash_cat"
-                :inputs {:FILE {:shadow {:type   "bash_string"
-                                         :fields {:TEXT "/home/alice/notes.txt"}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_cat"
+                                       :inputs {:FILE {:shadow {:type   "bash_string"
+                                                                :fields {:TEXT "/home/alice/notes.txt"}}}}}}}}
                {:kind   "block"
-                :type   "bash_head"
-                :inputs {:N    {:shadow {:type "bash_number" :fields {:NUM 2}}}
-                         :FILE {:shadow {:type "bash_string" :fields {:TEXT "/home/alice/notes.txt"}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_head"
+                                       :inputs {:N    {:shadow {:type "bash_number" :fields {:NUM 2}}}
+                                                :FILE {:shadow {:type "bash_string" :fields {:TEXT "/home/alice/notes.txt"}}}}}}}}
                {:kind   "block"
-                :type   "bash_tail"
-                :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_tail"
+                                       :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}}}}
                {:kind   "block"
-                :type   "bash_grep"
-                :inputs {:PATTERN {:shadow {:type "bash_string" :fields {:TEXT "milk"}}}}}
-               {:kind "block" :type "bash_wc_l"}
-               {:kind "block" :type "bash_sort"}
-               {:kind "block" :type "bash_uniq"}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_grep"
+                                       :inputs {:PATTERN {:shadow {:type "bash_string" :fields {:TEXT "milk"}}}}}}}}
                {:kind   "block"
-                :type   "bash_seq"
-                :inputs {:FROM {:shadow {:type "bash_number" :fields {:NUM 1}}}
-                         :TO   {:shadow {:type "bash_number" :fields {:NUM 10}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type "bash_wc_l"}}}}
                {:kind   "block"
-                :type   "bash_tail_from"
-                :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type "bash_sort"}}}}
                {:kind   "block"
-                :type   "bash_grep_v"
-                :inputs {:PATTERN {:shadow {:type "bash_string" :fields {:TEXT "header"}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type "bash_uniq"}}}}
                {:kind   "block"
-                :type   "bash_cut"
-                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT ","}}}
-                         :N     {:shadow {:type "bash_number" :fields {:NUM 2}}}}}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_seq"
+                                       :inputs {:FROM {:shadow {:type "bash_number" :fields {:NUM 1}}}
+                                                :TO   {:shadow {:type "bash_number" :fields {:NUM 10}}}}}}}}
                {:kind   "block"
-                :type   "bash_sort_key"
-                :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT ","}}}
-                         :N     {:shadow {:type "bash_number" :fields {:NUM 1}}}}}
-               {:kind "block" :type "bash_uniq_c"}]}
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_tail_from"
+                                       :inputs {:N {:shadow {:type "bash_number" :fields {:NUM 2}}}}}}}}
+               {:kind   "block"
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_grep_v"
+                                       :inputs {:PATTERN {:shadow {:type "bash_string" :fields {:TEXT "header"}}}}}}}}
+               {:kind   "block"
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_cut"
+                                       :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT ","}}}
+                                                :N     {:shadow {:type "bash_number" :fields {:NUM 2}}}}}}}}
+               {:kind   "block"
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type   "bash_sort_key"
+                                       :inputs {:DELIM {:shadow {:type "bash_string" :fields {:TEXT ","}}}
+                                                :N     {:shadow {:type "bash_number" :fields {:NUM 1}}}}}}}}
+               {:kind   "block"
+                :type   "bash_run"
+                :inputs {:CMD {:block {:type "bash_uniq_c"}}}}]}
    {:name "Pipelines" :colour 180
     :contents [{:kind "block" :type "bash_pipe"}
                ;; a two-stage pipeline: cat a file, grep its lines

@@ -62,7 +62,7 @@
                               (h/pipe (h/head* (n 1)))))))))
 
 (deftest control-flow
-  (is (= "for (const i of [\"a\", \"b\"]) {\n  process.stdout.write((String(i) + \"\\n\"));\n}"
+  (is (= "for (var i of [\"a\", \"b\"]) {\n  process.stdout.write((String(i) + \"\\n\"));\n}"
          (js/emit (h/for* "i" (h/word-list (s "a") (s "b"))
                           (h/run (h/echo (v "i")))))))
   (is (= "if (String(x) === String(\"hi\")) {\n  process.stdout.write((String(\"yes\") + \"\\n\"));\n}"

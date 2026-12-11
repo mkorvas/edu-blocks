@@ -60,7 +60,7 @@
 (defmethod emit "bash_for" [{:keys [args]}]
   (let [list (if (some? (:LIST args)) (emit (:LIST args)) "[]")
         body (emit-stmts (:BODY args))]
-    (str "for (const " (:VAR args) " of " list ") {\n"
+    (str "for (var " (:VAR args) " of " list ") {\n"
          (indent body)
          "\n}")))
 

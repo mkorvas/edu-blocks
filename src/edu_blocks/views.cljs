@@ -57,12 +57,12 @@
       (.addChangeListener ws #(when (= (.-type %) (.-BLOCK_DELETE (.-Events b)))
                                 (js/setTimeout (fn [] (b-dyna/finalizeConnections %)) 0)))
       (.addChangeListener ws (on-ws-change ws))
-      (let [block (.newBlock ws "bash_script")]
+      (let [block     (.newBlock ws "bash_script")
+            flyout-w (or (some-> ws .getToolbox .getFlyout .getWidth) 300)]
         (.initSvg block)
         (.render block)
         (.setDeletable block false)
-        ;; Position just past the flyout (≈250 px wide) with a small margin.
-        (.moveBy block 270 20))
+        (.moveBy block (+ flyout-w 30) 20))
       (rf/dispatch [::ev/ws-created ws observer])
       (fn []
         (rf/dispatch [::ev/ws-disposed])

@@ -57,12 +57,13 @@
       (.addChangeListener ws #(when (= (.-type %) (.-BLOCK_DELETE (.-Events b)))
                                 (js/setTimeout (fn [] (b-dyna/finalizeConnections %)) 0)))
       (.addChangeListener ws (on-ws-change ws))
-      (let [block     (.newBlock ws "bash_script")
-            flyout-w (or (some-> ws .getToolbox .getFlyout .getWidth) 300)]
+      (let [block (.newBlock ws "bash_script")]
         (.initSvg block)
         (.render block)
         (.setDeletable block false)
-        (.moveBy block (+ flyout-w 30) 20))
+        ;; The flyout reports width 0 when not expanded, so hard-code an offset
+        ;; that clears it (Blockly's default flyout is ~320 px wide).
+        (.moveBy block 350 20))
       (rf/dispatch [::ev/ws-created ws observer])
       (fn []
         (rf/dispatch [::ev/ws-disposed])

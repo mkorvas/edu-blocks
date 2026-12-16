@@ -64,10 +64,6 @@
         ;; The flyout reports width 0 when not expanded, so hard-code an offset
         ;; that clears it (Blockly's default flyout is ~320 px wide).
         (.moveBy block 350 20))
-      (let [tbx-div (.. (.getToolbox ws) -HtmlDiv)]
-        (.setProperty (.. js/document -documentElement -style)
-                      "--blockly-toolbox-width"
-                      (str (.-scrollWidth tbx-div) "px")))
       (rf/dispatch [::ev/ws-created ws observer])
       (fn []
         (rf/dispatch [::ev/ws-disposed])

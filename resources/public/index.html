@@ -34,10 +34,10 @@
          .files-toggle-icon.zmdi-chevron-right { transform: rotate(-90deg); }
          .files-toggle-icon.zmdi-chevron-left  { transform: rotate(90deg); }
 
-         .blocklyToolbox { width: 24px !important; overflow: hidden !important; transition: width 0.2s ease !important; }
+         .blocklyToolbox { max-width: 24px !important; overflow: hidden !important; transition: max-width 0.2s ease !important; }
          .blocklyToolbox:hover,
          .blocklyToolbox:focus-within,
-         .blocklyToolbox:has(.blocklyToolboxSelected) { width: var(--blockly-toolbox-width, 180px) !important; overflow: visible !important; }
+         .blocklyToolbox:has(.blocklyToolboxSelected) { max-width: 300px !important; }
        }
      </style>
    </head>

@@ -19,6 +19,21 @@
          font-size: 0.8em !important;
          transform: translateY(-0.65em);
        }
+
+       @media (max-width: 767px) {
+         .app-layout    { flex-direction: column !important; height: auto !important; min-height: 100vh; }
+         .blockly-pane  { flex: none !important; height: 50vh !important; }
+         .right-panel   { flex: none !important; width: 100% !important; height: auto !important; }
+         .code-pane     { flex: none !important; height: 300px !important; }
+         .run-pane      { flex: none !important; height: 200px !important; }
+         .files-panel   { flex: none !important; width: 100% !important; height: auto !important;
+                          border-left: none !important; border-top: 1px solid #ddd !important;
+                          transition: max-height 0.2s ease !important; }
+         .files-panel--open   { max-height: 400px; }
+         .files-panel--closed { max-height: 36px; }
+         .files-toggle-icon.zmdi-chevron-right { transform: rotate(-90deg); }
+         .files-toggle-icon.zmdi-chevron-left  { transform: rotate(90deg); }
+       }
      </style>
    </head>
    <body>

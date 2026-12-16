@@ -186,7 +186,8 @@
        [expected-output-modal challenge close])]))
 
 (defn blockly-pane []
-  [:div {:style {:flex           "1 1 auto"
+  [:div {:class "blockly-pane"
+         :style {:flex           "1 1 auto"
                  :height         "100%"
                  :min-width      0
                  :display        "flex"
@@ -213,11 +214,13 @@
   (let [lang   @(rf/subscribe [::subs/lang])
         code   @(rf/subscribe [::subs/code-output])
         output @(rf/subscribe [::subs/exec-output])]
-    [:div {:style {:flex           "0 0 400px"
+    [:div {:class "right-panel"
+           :style {:flex           "0 0 400px"
                    :height         "100%"
                    :display        "flex"
                    :flex-direction "column"}}
-     [:div {:style {:flex           "3 1 0"
+     [:div {:class "code-pane"
+            :style {:flex           "3 1 0"
                     :min-height     0
                     :display        "flex"
                     :flex-direction "column"
@@ -235,7 +238,8 @@
        (or code (case lang
                   :js "// Drop a script block\n// to get started"
                   "# Drop a script block\n# to get started"))]]
-     [:div {:style {:flex           "2 1 0"
+     [:div {:class "run-pane"
+            :style {:flex           "2 1 0"
                     :min-height     0
                     :display        "flex"
                     :flex-direction "column"
@@ -315,7 +319,8 @@
 (defn files-panel []
   (let [open? @(rf/subscribe [::subs/files-panel-open?])
         tree  @(rf/subscribe [::subs/fs-tree])]
-    [:div {:style {:flex           "0 0 auto"
+    [:div {:class (str "files-panel " (if open? "files-panel--open" "files-panel--closed"))
+           :style {:flex           "0 0 auto"
                    :width          (if open? "250px" "29px")
                    :height         "100%"
                    :display        "flex"
@@ -339,7 +344,7 @@
                            :flex-shrink 0}
                 :title    (if open? "Hide file tree" "Show file tree")
                 :on-click #(rf/dispatch [::ev/toggle-files-panel])}
-       [:i {:class (if open? "zmdi zmdi-chevron-right" "zmdi zmdi-chevron-left")}]]
+       [:i {:class (str "files-toggle-icon " (if open? "zmdi zmdi-chevron-right" "zmdi zmdi-chevron-left"))}]]
       [:input {:type            "file"
                :webkitdirectory ""
                :title           "Load a folder as the file tree"
@@ -356,6 +361,7 @@
 
 (defn main-panel []
   [h-box
+   :class "app-layout"
    :style {:height "100vh" :width "100%"}
    :children [[blockly-pane]
               [right-panel]

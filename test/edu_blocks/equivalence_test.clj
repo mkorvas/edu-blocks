@@ -158,8 +158,8 @@
   [env depth n]
   (if (zero? n)
     (gen/return [])
-    (gen/let [kind (gen/elements (cond-> [:pipeline :assign :if]
-                                   (pos? depth) (conj :for)))]
+    (gen/let [kind (gen/elements (cond-> [:pipeline :assign]
+                                   (pos? depth) (conj :if :for)))]
       (case kind
         :pipeline
         (gen/let [p (gen-pipeline env)
